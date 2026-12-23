@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="sticker">
+  <title>درس چهارم عربی پایه نهم: سَفینَةُ الطُّلّابِ</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-tint: #fde8f4;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-tint: #f1eaf9;
+      --tertiary: #0096cc;
+      --tertiary-tint: #e1f5fd;
+      --error: #c53030;
+      --error-tint: #fee2e2;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-tint: #dcfce7;
+      --warning: #b45309;
+      --warning-tint: #fef3c7;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-nastaliq: 'Noto Nastaliq Urdu', 'Vazirmatn', serif;
+
+      /* Type scale (Dashboard / Educational Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.8rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style effects (tinted colorful shadows, no grey/black) */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-gold: 0 4px 16px rgb(217 106 0 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Bismillah Top Banner (Nastaliq) */
+    .bismillah-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: var(--space-xs);
+    }
+    .bismillah-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-xl);
+      box-shadow: var(--shadow-grape);
+    }
+    .bismillah-text {
+      font-family: var(--font-nastaliq);
+      font-size: clamp(1.45rem, 1.2rem + 1vw, 2.05rem);
+      font-weight: 700;
+      line-height: 2.35;
+      color: var(--on-surface);
+      margin: 0;
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Hero Masthead */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-tint);
+      color: var(--primary);
+    }
+    .badge-grape {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .badge-producer {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--body-size);
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      font-size: var(--subhead-size);
+    }
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .card-gold { box-shadow: var(--shadow-gold); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card-grid .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .kpi-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+    .kpi-card:nth-child(4) { box-shadow: var(--shadow-gold); }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--primary-tint);
+    }
+
+    /* Forms & Inputs */
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .pill-input, .pill-select {
+      width: 100%;
+      min-height: 46px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-lg);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-select { padding-inline-end: var(--space-xl); }
+    .pill-input:focus, .pill-select:focus, .answer-textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-tint);
+    }
+    .answer-textarea {
+      width: 100%;
+      min-height: 110px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      resize: vertical;
+      line-height: 1.7;
+    }
+    .inline-msg {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: none;
+    }
+    .inline-msg.visible { display: inline-flex; align-items: center; gap: var(--space-xs); }
+    .inline-msg.error { background: var(--error-tint); color: var(--error); }
+    .inline-msg.success { background: var(--positive-tint); color: var(--positive); }
+
+    /* Navigation Pills */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-grape);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover { transform: var(--pop-scale); }
+    .nav-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .student-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Progress Bar (Lollipop pill) */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.pink { background: var(--primary); }
+    .progress-fill.grape { background: var(--secondary); }
+
+    /* Stage Cards */
+    .stage-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .stage-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .stage-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .stage-card:hover { transform: var(--lift); }
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .stage-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .stage-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      flex-grow: 1;
+    }
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .chip.done { background: var(--positive-tint); color: var(--positive); }
+    .chip.grape { background: var(--secondary-tint); color: var(--secondary); }
+    .chip.pink { background: var(--primary-tint); color: var(--primary); }
+
+    /* Segmented Difficulty Selector */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn.active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Game Arena */
+    .arena-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sky);
+    }
+    .timer-pill.urgent {
+      background: var(--warning-tint);
+      color: var(--warning);
+    }
+
+    /* Wisdom / Verse Special Box (Stage 4 requirement) */
+    .wisdom-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .wisdom-arabic {
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.9;
+      margin: 0;
+    }
+    .wisdom-persian {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Option Buttons (MCQ / TF) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 54px;
+      text-align: right;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn.correct {
+      background: var(--positive-tint);
+      color: var(--positive);
+      box-shadow: var(--shadow-sky);
+    }
+    .option-btn.wrong {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    /* Matching Game */
+    .match-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .match-card {
+      width: 100%;
+      min-height: 48px;
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .match-card:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-grape);
+    }
+    .match-card.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .match-card.matched {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+      cursor: default;
+    }
+    .match-card.shake {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Puzzle Builder */
+    .puzzle-tray {
+      min-height: 68px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      border: 2px dashed var(--outline);
+    }
+    .puzzle-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .puzzle-tile {
+      border: none;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      box-shadow: var(--shadow-grape);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .puzzle-tile:hover { transform: var(--pop-scale); }
+    .puzzle-tile.in-tray {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Smart Instant Feedback Banner */
+    .feedback-panel {
+      margin-top: var(--space-lg);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .feedback-panel.visible { display: flex; }
+    .feedback-panel.good {
+      background: var(--positive-tint);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+    .feedback-panel.try {
+      background: var(--warning-tint);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-gold);
+    }
+    .feedback-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-explain {
+      margin: 0;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      line-height: 1.75;
+    }
+
+    /* Study Guide & Vocab Cards */
+    .guide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .vocab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .vocab-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .vocab-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .vocab-ar {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .vocab-fa {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .vocab-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables (Sticker style: alternating pale fill, no gridlines) */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+    }
+    table.sticker-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    .sticker-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-md);
+    }
+    .sticker-table td {
+      padding: var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    .sticker-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .sticker-table tbody tr.current-student {
+      background: var(--primary-tint);
+      font-weight: 800;
+    }
+
+    /* Badges Showcase */
+    .badge-sticker {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .badge-sticker.locked {
+      opacity: 0.52;
+      filter: grayscale(0.75);
+    }
+    .badge-sticker.unlocked {
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .badge-sticker:hover { transform: var(--lift); }
+
+    /* Domain Bars for Report Card */
+    .domain-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .section-heading {
+      margin: 0 0 var(--space-md) 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .hidden { display: none !important; }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .match-columns { grid-template-columns: 1fr; }
+      .domain-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-panel { grid-template-columns: 1fr; padding: var(--space-lg); }
+      .nav-bar { border-radius: var(--rounded); }
+      .bismillah-pill { padding: var(--space-xs) var(--space-lg); }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Styles for Report Card */
+    @media print {
+      body { background: var(--surface-container-low); }
+      .no-print, .nav-bar, #registration-gate, #view-dashboard, #view-arena, #view-guide, #view-badges {
+        display: none !important;
+      }
+      #view-report { display: block !important; }
+      .card, .hero-panel, .bismillah-pill {
+        box-shadow: none !important;
+        border: 1px solid var(--outline-variant);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- 1. Topmost Bismillah in Nastaliq -->
+    <div class="bismillah-wrap">
+      <div class="bismillah-pill">
+        <p class="bismillah-text">بسم الله الرحمن الرحیم</p>
+      </div>
+    </div>
+
+    <!-- 2. Hero Masthead with Exact Title & Producer -->
+    <header class="hero-panel">
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="badge badge-producer">تهیه‌کننده: لیلا بیگی خردمند</span>
+          <span class="badge badge-grape">آموزش تعاملی و هوشمند</span>
+          <span class="badge">پایه نهم متوسطه اول</span>
+        </div>
+        <h1 class="display">درس چهارم عربی پایه نهم: <em>سَفینَةُ الطُّلّابِ</em></h1>
+        <p class="hero-subtitle">
+          کشتی دانش‌آموزان — سفر علمی و ماجراجویی در دریای ۲۵ واژۀ المعجم، داستان «الصَّبْرُ مِفْتاحُ الْفَرَجِ»، قواعد فعل امر مثنی و جمع، و گنجینۀ آیات و احادیث ناب.
+        </p>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 280 180" width="260" height="168" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sun & Stars stickers -->
+          <circle cx="48" cy="40" r="20" fill="var(--primary-container)" />
+          <circle cx="48" cy="40" r="12" fill="var(--primary)" />
+          <circle cx="225" cy="36" r="6" fill="var(--secondary)" />
+          <circle cx="245" cy="58" r="4" fill="var(--tertiary)" />
+          <!-- Sail -->
+          <path d="M140 24 L140 108 L206 108 Z" fill="var(--primary)" />
+          <path d="M134 32 L82 108 L134 108 Z" fill="var(--secondary)" />
+          <rect x="134" y="20" width="6" height="92" rx="3" fill="var(--on-surface)" />
+          <!-- Flag -->
+          <path d="M140 20 L166 28 L140 36 Z" fill="var(--tertiary)" />
+          <!-- Ship Hull -->
+          <path d="M56 112 L224 112 L200 144 L80 144 Z" fill="var(--on-surface)" />
+          <path d="M68 118 L212 118 L204 128 L76 128 Z" fill="var(--primary-container)" />
+          <!-- Portholes -->
+          <circle cx="105" cy="136" r="5" fill="var(--surface-container-low)" />
+          <circle cx="140" cy="136" r="5" fill="var(--surface-container-low)" />
+          <circle cx="175" cy="136" r="5" fill="var(--surface-container-low)" />
+          <!-- Waves -->
+          <path d="M24 152 Q56 138 88 152 T152 152 T216 152 T256 152" fill="none" stroke="var(--tertiary)" stroke-width="8" stroke-linecap="round" />
+          <path d="M40 166 Q72 154 104 166 T168 166 T232 166" fill="none" stroke="var(--secondary)" stroke-width="6" stroke-linecap="round" opacity="0.5" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- 3. Student Full Name Registration Gate -->
+    <section id="registration-gate" class="card card-grape">
+      <h2 class="section-heading">ثبت نام و نام خانوادگی دانش‌آموز برای سوار شدن به کشتی</h2>
+      <p style="margin-top:0; color: var(--on-surface-variant);">
+        لطفاً پیش از آغاز بازی آموزشی، نام و نام خانوادگی کامل خود را وارد کنید تا مدال‌ها، کارنامۀ تحلیلی و رتبۀ شما در جدول دانش‌آموزان به نام خودتان ثبت شود.
+      </p>
+      <form onsubmit="handleStudentLogin(event)" novalidate>
+        <div class="form-row">
+          <div class="input-group">
+            <label class="input-label" for="student-fullname-input">نام و نام خانوادگی کامل دانش‌آموز</label>
+            <input
+              type="text"
+              id="student-fullname-input"
+              class="pill-input"
+              placeholder="مثال: زهرا محمدی یا علی رضایی"
+              autocomplete="name"
+            >
+          </div>
+          <div class="input-group" style="flex: 0 1 220px;">
+            <label class="input-label" for="student-class-input">نام کلاس / مدرسه (اختیاری)</label>
+            <input
+              type="text"
+              id="student-class-input"
+              class="pill-input"
+              placeholder="مثال: نهم الف"
+            >
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            ورود به بازی سَفینَةُ الطُّلّابِ
+          </button>
+        </div>
+        <div id="login-message" class="inline-msg error" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- 4. Main Interactive App (Unlocked after registration) -->
+    <div id="app-shell" class="hidden" style="display: grid; gap: var(--space-lg);">
+
+      <!-- Navigation Bar -->
+      <nav class="nav-bar no-print" aria-label="منوی اصلی بازی">
+        <div class="nav-pills">
+          <button type="button" class="nav-pill active" id="nav-dashboard" onclick="switchView('dashboard')">
+            <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+            داشبورد مراحل
+          </button>
+          <button type="button" class="nav-pill" id="nav-arena" onclick="switchView('arena')">
+            <i data-lucide="gamepad-2" aria-hidden="true"></i>
+            عرشۀ بازی
+          </button>
+          <button type="button" class="nav-pill" id="nav-guide" onclick="switchView('guide')">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            راهنمای درس ۴
+          </button>
+          <button type="button" class="nav-pill" id="nav-report" onclick="switchView('report')">
+            <i data-lucide="file-bar-chart" aria-hidden="true"></i>
+            کارنامه تحلیلی
+          </button>
+          <button type="button" class="nav-pill" id="nav-badges" onclick="switchView('badges')">
+            <i data-lucide="award" aria-hidden="true"></i>
+            مدال‌ها و رتبه‌بندی
+          </button>
+        </div>
+
+        <div class="student-chip">
+          <i data-lucide="user-check" aria-hidden="true"></i>
+          <span id="header-student-name">دانش‌آموز</span>
+          <button type="button" class="btn btn-quiet" onclick="openSwitchStudent()">تغییر نام</button>
+        </div>
+      </nav>
+
+      <!-- Live KPI Summary Strip -->
+      <section class="kpi-grid no-print" aria-label="خلاصه عملکرد دانش‌آموز">
+        <div class="kpi-card">
+          <span class="kpi-label">امتیاز هوشمند کل</span>
+          <span class="kpi-value accent" id="kpi-score">۰</span>
+          <span class="kpi-caption" id="kpi-rank-title">مقام: ملوان تازه‌کار</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">پیشرفت مراحل سفر</span>
+          <span class="kpi-value" id="kpi-stages">۰ از ۵</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-stages-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">دقت پاسخ‌گویی و زنجیره</span>
+          <span class="kpi-value" id="kpi-accuracy">۰٪</span>
+          <span class="kpi-caption" id="kpi-streak">بیشترین زنجیره درست: ۰</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">نشان‌های افتخار دریافتی</span>
+          <span class="kpi-value" id="kpi-badges">۰ از ۶</span>
+          <span class="kpi-caption" id="kpi-answered">۰ سؤال پاسخ داده شده</span>
+        </div>
+      </section>
+
+      <!-- VIEW 1: DASHBOARD & STAGE SELECTOR -->
+      <main id="view-dashboard" style="display: grid; gap: var(--space-lg);">
+        <section class="card card-sky">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <h2 class="section-heading" style="margin-bottom: var(--space-xs);">تنظیمات سطح دشواری و زمان‌سنج</h2>
+              <p style="margin: 0; color: var(--on-surface-variant);">
+                در حالت «پیش‌رونده»، سؤال‌ها از آسان به دشوار چیده شده‌اند. یا می‌توانید سطح دلخواه خود را انتخاب کنید.
+              </p>
+            </div>
+            <div class="segmented" role="group" aria-label="انتخاب سطح دشواری">
+              <button type="button" class="seg-btn active" id="diff-all" onclick="setDifficulty('all')">همه (آسان تا دشوار)</button>
+              <button type="button" class="seg-btn" id="diff-easy" onclick="setDifficulty('easy')">آسان (۱×)</button>
+              <button type="button" class="seg-btn" id="diff-medium" onclick="setDifficulty('medium')">متوسط (۱.۵×)</button>
+              <button type="button" class="seg-btn" id="diff-hard" onclick="setDifficulty('hard')">دشوار (۲×)</button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-heading">انتخاب مراحل سفر علمی سَفینَةُ الطُّلّابِ</h2>
+          <div id="stages-grid" class="card-grid"></div>
+        </section>
+      </main>
+
+      <!-- VIEW 2: GAME ARENA -->
+      <section id="view-arena" class="hidden" style="display: grid; gap: var(--space-lg);">
+        <div id="arena-empty" class="card card-grape hidden">
+          <h2 class="section-heading">هنوز مرحله‌ای انتخاب نشده است</h2>
+          <p style="color: var(--on-surface-variant);">برای آغاز چالش‌های درس چهارم، یکی از ۵ مرحلۀ آموزشی را از داشبورد انتخاب کنید.</p>
+          <button type="button" class="btn btn-primary" onclick="switchView('dashboard')">بازگشت به انتخاب مراحل</button>
+        </div>
+
+        <div id="arena-active" class="card card-wrapper">
+          <div class="arena-topbar">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+              <span class="badge" id="arena-stage-badge">مرحله ۱</span>
+              <span class="badge badge-grape" id="arena-type-badge">چهارگزینه‌ای</span>
+              <span class="chip" id="arena-diff-badge">سطح: آسان</span>
+              <span class="chip pink" id="arena-q-counter">سؤال ۱ از ۶</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <div class="timer-pill" id="arena-timer-pill" aria-live="polite">
+                <i data-lucide="timer" aria-hidden="true"></i>
+                <span id="arena-timer-text">۴۵ ثانیه</span>
+              </div>
+              <button type="button" class="btn btn-soft" id="btn-pause-timer" onclick="toggleTimerPause()">توقف زمان</button>
+              <button type="button" class="btn btn-quiet" onclick="switchView('dashboard')">خروج به داشبورد</button>
+            </div>
+          </div>
+
+          <div style="margin: var(--space-md) 0;">
+            <div class="progress-track">
+              <div class="progress-fill pink" id="arena-progress-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Question Mount (Static sub-panels so all targets exist in DOM) -->
+          <div id="question-container">
+            <div id="q-wisdom-slot" class="wisdom-box hidden" style="margin-bottom: var(--space-lg);">
+              <span class="badge badge-grape" style="align-self: flex-start;">متن دقیق آیه / حدیث و ترجمه روان</span>
+              <p class="wisdom-arabic" id="q-wisdom-ar"></p>
+              <p class="wisdom-persian" id="q-wisdom-fa"></p>
+            </div>
+            <h3 class="section-heading" id="q-prompt-heading" style="margin-bottom: var(--space-md);"></h3>
+            <div id="q-riddle-slot" class="wisdom-box hidden" style="margin-bottom: var(--space-md);">
+              <span class="badge">سرنخ معما</span>
+              <p id="q-riddle-clue" style="margin:0; font-weight: 700;"></p>
+            </div>
+
+            <div id="qmode-mcq" class="options-grid hidden"></div>
+
+            <div id="qmode-tf" class="options-grid hidden">
+              <button type="button" class="option-btn" id="tf-btn-true" onclick="submitTfAnswer(true)">
+                <span class="option-letter">✓</span>
+                <span>درست است</span>
+              </button>
+              <button type="button" class="option-btn" id="tf-btn-false" onclick="submitTfAnswer(false)">
+                <span class="option-letter">✗</span>
+                <span>نادرست است</span>
+              </button>
+            </div>
+
+            <div id="qmode-match" class="hidden">
+              <p style="margin-top:0; color: var(--on-surface-variant);">یک کارت از ستون سمت راست و سپس جفت مناسب آن را از ستون سمت چپ انتخاب کنید.</p>
+              <div class="match-columns">
+                <div class="match-col" id="match-col-left"></div>
+                <div class="match-col" id="match-col-right"></div>
+              </div>
+            </div>
+
+            <div id="qmode-puzzle" class="hidden">
+              <p style="margin-top:0; color: var(--on-surface-variant);">روی کارت‌ها به ترتیب درست کلیک کنید تا در کادر بالا چیده شوند.</p>
+              <div class="puzzle-tray" id="puzzle-tray" aria-label="چینش پاسخ شما"></div>
+              <div class="puzzle-bank" id="puzzle-bank"></div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg);">
+                <button type="button" class="btn btn-primary" id="btn-check-puzzle" onclick="submitOrderPuzzle()">بررسی چینش پازل</button>
+                <button type="button" class="btn btn-soft" onclick="resetOrderPuzzle()">چیدن مجدد</button>
+              </div>
+            </div>
+
+            <div id="qmode-descriptive" class="hidden">
+              <div class="input-group">
+                <label class="input-label" for="descriptive-answer-input">پاسخ تشریحی خود را به فارسی روان بنویسید:</label>
+                <textarea id="descriptive-answer-input" class="answer-textarea" placeholder="تحلیل و پاسخ کامل خود را اینجا بنویسید..."></textarea>
+              </div>
+              <div id="desc-inline-warn" class="inline-msg error"></div>
+              <div style="margin-top: var(--space-md);">
+                <button type="button" class="btn btn-primary" id="btn-submit-desc" onclick="submitDescriptiveAnswer()">ثبت و ارزیابی هوشمند پاسخ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant Smart Feedback -->
+          <div id="feedback-panel" class="feedback-panel" aria-live="polite">
+            <h3 class="feedback-title" id="feedback-title"></h3>
+            <p class="feedback-explain" id="feedback-explain"></p>
+            <div style="display: flex; justify-content: flex-end; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-primary" id="btn-next-question" onclick="nextQuestion()">ادامه به سؤال بعدی</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Completion Summary -->
+        <div id="arena-complete" class="card card-sky hidden" style="text-align: center;">
+          <h2 class="section-heading" id="complete-heading">آفرین! مرحله با موفقیت به پایان رسید</h2>
+          <p id="complete-summary" style="font-size: var(--subhead-size); color: var(--on-surface-variant);"></p>
+          <div id="complete-new-badges" style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin: var(--space-lg) 0;"></div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="switchView('dashboard')">انتخاب مرحلۀ بعدی</button>
+            <button type="button" class="btn btn-secondary" onclick="switchView('report')">مشاهده کارنامه تحلیلی</button>
+            <button type="button" class="btn btn-soft" onclick="replayCurrentStage()">تکرار این مرحله</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: INTERACTIVE STUDY GUIDE -->
+      <section id="view-guide" class="hidden" style="display: grid; gap: var(--space-lg);">
+        <div class="card card-sky">
+          <h2 class="section-heading">راهنمای آموزشی جامع درس چهارم: سَفینَةُ الطُّلّابِ</h2>
+          <div class="guide-tabs" role="tablist">
+            <button type="button" class="nav-pill active" id="gtab-vocab" onclick="switchGuideTab('vocab')">۲۵ واژۀ المعجم</button>
+            <button type="button" class="nav-pill" id="gtab-story" onclick="switchGuideTab('story')">داستان الصَّبْرُ مِفْتاحُ الْفَرَجِ</button>
+            <button type="button" class="nav-pill" id="gtab-grammar" onclick="switchGuideTab('grammar')">قواعد فعل امر</button>
+            <button type="button" class="nav-pill" id="gtab-wisdom" onclick="switchGuideTab('wisdom')">آیات، احادیث و حکمت‌ها</button>
+          </div>
+
+          <!-- Guide Sub-tab 1: 25 Vocab -->
+          <div id="gpanel-vocab">
+            <div class="form-row" style="margin-bottom: var(--space-lg);">
+              <div class="input-group">
+                <label class="input-label" for="vocab-search-input">جستجو در ۲۵ واژۀ المعجم (عربی یا فارسی)</label>
+                <input type="text" id="vocab-search-input" class="pill-input" placeholder="مثال: أبحاث، باد، آتش گرفت..." oninput="renderVocabGuide()">
+              </div>
+              <div class="input-group" style="flex: 0 1 220px;">
+                <label class="input-label" for="vocab-filter-select">فیلتر نوع کلمه</label>
+                <select id="vocab-filter-select" class="pill-select" onchange="renderVocabGuide()">
+                  <option value="all">همۀ ۲۵ واژه</option>
+                  <option value="noun">اسم و تعبیر</option>
+                  <option value="verb">فعل و زمان‌ها</option>
+                </select>
+              </div>
+            </div>
+            <div id="vocab-guide-grid" class="vocab-grid"></div>
+          </div>
+
+          <!-- Guide Sub-tab 2: Story -->
+          <div id="gpanel-story" class="hidden" style="display: grid; gap: var(--space-md);"></div>
+
+          <!-- Guide Sub-tab 3: Grammar -->
+          <div id="gpanel-grammar" class="hidden" style="display: grid; gap: var(--space-lg);"></div>
+
+          <!-- Guide Sub-tab 4: Wisdoms -->
+          <div id="gpanel-wisdom" class="hidden" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ANALYTICAL REPORT CARD -->
+      <section id="view-report" class="hidden" style="display: grid; gap: var(--space-lg);">
+        <div class="card card-grape">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <h2 class="section-heading" style="margin-bottom: var(--space-xs);">کارنامه تحلیلی پیشرفت تحصیلی</h2>
+              <p style="margin: 0; color: var(--on-surface-variant);">
+                دانش‌آموز: <strong id="report-student-name">—</strong> | کلاس: <strong id="report-student-class">—</strong> | تهیه‌کننده آزمون: <strong>لیلا بیگی خردمند</strong>
+              </p>
+            </div>
+            <div class="no-print" style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="printReportCard()">
+                <i data-lucide="printer" aria-hidden="true"></i>
+                چاپ کارنامه
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="downloadReportTxt()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                دانلود کارنامه (TXT)
+              </button>
+              <button type="button" class="btn btn-soft" onclick="downloadReportCsv()">
+                <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
+                خروجی جدول (CSV)
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-top: var(--space-lg);">
+            <div class="kpi-card">
+              <span class="kpi-label">امتیاز نهایی</span>
+              <span class="kpi-value accent" id="rep-score">۰</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">درصد تسلط کل</span>
+              <span class="kpi-value" id="rep-accuracy">۰٪</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">کل زمان صرف‌شده</span>
+              <span class="kpi-value" id="rep-time">۰ ثانیه</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">ارزیابی توصیفی</span>
+              <span class="kpi-value" id="rep-grade" style="font-size: var(--subhead-size);">در انتظار شروع</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-sky">
+          <h3 class="section-heading">تحلیل مهارت‌ها به تفکیک حوزه‌های درس چهارم</h3>
+          <div id="report-domain-bars" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <h3 class="section-heading" style="margin: 0;">کارنامۀ پرسش‌به‌پرسش و مرور پاسخ‌های تشریحی</h3>
+            <button type="button" class="btn btn-quiet no-print" id="btn-reset-progress" onclick="resetStudentProgress(this)">پاک کردن تاریخچه و شروع دوباره</button>
+          </div>
+          <div id="report-history-wrap"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: BADGES & LEADERBOARD -->
+      <section id="view-badges" class="hidden" style="display: grid; gap: var(--space-lg);">
+        <div class="card">
+          <h2 class="section-heading">نشان‌ها و مدال‌های افتخار سَفینَةُ الطُّلّابِ</h2>
+          <div id="badges-grid" class="card-grid"></div>
+        </div>
+
+        <div class="card card-grape">
+          <h2 class="section-heading">جدول رتبه‌بندی دانش‌آموزان</h2>
+          <p style="margin-top: 0; color: var(--on-surface-variant);">
+            رکورد واقعی شما و هم‌کلاسی‌هایی که با این دستگاه بازی کرده‌اند، در کنار ترازهای نمونه کلاسی نمایش داده می‌شود.
+          </p>
+          <div class="table-wrap">
+            <table class="sticker-table">
+              <thead>
+                <tr>
+                  <th>رتبه</th>
+                  <th>نام و نام خانوادگی</th>
+                  <th>کلاس / برچسب</th>
+                  <th>امتیاز کل</th>
+                  <th>دقت</th>
+                  <th>مدال‌ها</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. PERSIAN / ARABIC HELPERS & SAFE STATE
+    // =========================================================================
+    function faNum(val) {
+      if (val === null || val === undefined) return '';
+      return String(val).replace(/\d/g, function (d) {
+        return '۰۱۲۳۴۵۶۷۸۹'[Number(d)];
+      });
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[يی]/g, 'ی')
+        .replace(/[كک]/g, 'ک')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .trim()
+        .toLowerCase();
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // 2. COMPLETE SOURCE-GROUNDED DATASET (NOHOM-ARABI-1405, LESSON 4)
+    // =========================================================================
+    const VOCAB_LIST = [
+      { id: 1, ar: `أَبْحاث`, fa: `پژوهش‌ها`, note: `مفرد: بَحْث`, kind: `noun` },
+      { id: 2, ar: `احْتَرَقَ`, fa: `آتش گرفت`, note: `مضارع: یَحْتَرِقُ`, kind: `verb` },
+      { id: 3, ar: `أَداء`, fa: `به جا آوردن، انجام دادن`, note: `مصدر / اسم`, kind: `noun` },
+      { id: 4, ar: `إِذْ`, fa: `آن‌گاه`, note: `حرف / قید زمان`, kind: `noun` },
+      { id: 5, ar: `أَصابَ`, fa: `برخورد کرد`, note: `مضارع: یُصیبُ`, kind: `verb` },
+      { id: 6, ar: `أَفْرِقَة`, fa: `تیم‌ها، گروه‌ها`, note: `مفرد: فَریق`, kind: `noun` },
+      { id: 7, ar: `انْکَسَرَ`, fa: `شکسته شد`, note: `مضارع: یَنْکَسِرُ`, kind: `verb` },
+      { id: 8, ar: `بَغْتَةً`, fa: `ناگهان`, note: `مترادف: فَجْأَةً`, kind: `noun` },
+      { id: 9, ar: `تَقْتَرِبُ مِنّا`, fa: `به ما نزدیک می‌شود`, note: `ماضی: اقْتَرَبَ`, kind: `verb` },
+      { id: 10, ar: `جامِعَة`, fa: `دانشگاه`, note: `مکان علمی`, kind: `noun` },
+      { id: 11, ar: `حَرْب`, fa: `جنگ`, note: `حَربیَّة: جنگی`, kind: `noun` },
+      { id: 12, ar: `دُخان`, fa: `دود`, note: `اسم`, kind: `noun` },
+      { id: 13, ar: `ریاح`, fa: `بادها`, note: `مفرد: ریح`, kind: `noun` },
+      { id: 14, ar: `شَباب`, fa: `جوانان، دورۀ جوانی`, note: `مفرد: شابّ`, kind: `noun` },
+      { id: 15, ar: `صَرَخَ`, fa: `فریاد زد`, note: `مضارع: یَصْرُخُ`, kind: `verb` },
+      { id: 16, ar: `الصّین`, fa: `چین`, note: `کشور بزرگ شرق آسیا`, kind: `noun` },
+      { id: 17, ar: `عَصَفَ`, fa: `وزید`, note: `مضارع: یَعْصِفُ`, kind: `verb` },
+      { id: 18, ar: `فَرَج`, fa: `گشایش، رهایی از سختی`, note: `الصَّبْرُ مِفْتاحُ الْفَرَجِ`, kind: `noun` },
+      { id: 19, ar: `فَقَدَ`, fa: `از دست داد`, note: `مضارع: یَفْقِدُ`, kind: `verb` },
+      { id: 20, ar: `مُحاوَلَة`, fa: `تلاش کردن`, note: `عَلَیْکُمْ بِالْمُحاوَلَةِ`, kind: `noun` },
+      { id: 21, ar: `مَضیٰ`, fa: `گذشت`, note: `مضارع: یَمْضی`, kind: `verb` },
+      { id: 22, ar: `مَطَر`, fa: `باران`, note: `جمع: أَمْطار`, kind: `noun` },
+      { id: 23, ar: `مُواصَلَة`, fa: `ادامه دادن`, note: `إِدامَةُ الْعَمَلِ`, kind: `noun` },
+      { id: 24, ar: `میاه`, fa: `آب‌ها`, note: `مفرد: ماء`, kind: `noun` },
+      { id: 25, ar: `نَباتات`, fa: `گیاهان`, note: `مفرد: نَبات`, kind: `noun` }
+    ];
+
+    const STORY_SEGMENTS = [
+      {
+        ar: `وَقَعَتْ هٰذِهِ الْحِکایَةُ قَبْلَ سَنَواتٍ بَعیدَةٍ فی أَحَدِ الْبِلادِ. ذَهَبَ اثْناعَشَرَ طالِباً مِنْ طُلّابِ الْجامِعَةِ مَعَ أُسْتاذِهِمْ إِلیٰ سَفْرَةٍ عِلْمیَّةٍ لِتَهْیِئَةِ أَبْحاثٍ عَنِ الْأَسْماکِ.`,
+        fa: `این داستان سال‌های دوری پیش در یکی از کشورها رخ داد. دوازده دانشجو از دانشجویان دانشگاه همراه استادشان برای تهیۀ پژوهش‌هایی دربارۀ ماهی‌ها به سفری علمی رفتند.`
+      },
+      {
+        ar: `کانَتْ میاهُ الْبَحْرِ هادِئَةً؛ فَجْأَةً ظَهَرَ سَحابٌ فِی السَّماءِ؛ ثُمَّ عَصَفَتْ ریاحٌ شَدیدَةٌ وَ صارَ الْبَحْرُ مَوّاجاً. فَأَصابَتْ سَفینَتُهُمْ صَخْرَةً؛ فَخافوا؛ اَلسَّفینَةُ انْکَسَرَتْ قَلیلاً وَلٰکِنَّها ما غَرِقَتْ.`,
+        fa: `آب‌های دریا آرام بود؛ ناگهان ابری در آسمان پدیدار شد؛ سپس بادهای شدیدی وزید و دریا طوفانی شد. کشتی‌شان به صخره‌ای برخورد کرد؛ پس ترسیدند؛ کشتی کمی شکست اما غرق نشد.`
+      },
+      {
+        ar: `عِنْدَما وَصَلوا إِلیٰ جَزیرَةٍ مَجْهولَةٍ، فَرِحوا کَثیراً وَ شَکَروا رَبَّهُمْ وَ نَزَلوا فیها؛ مَضیٰ یَوْمانِ؛ فَما وَجَدوا أَحَداً فِی الْجَزیرَةِ وَ ما جاءَ أَحَدٌ لِنَجاتِهِمْ.`,
+        fa: `هنگامی که به جزیره‌ای ناشناخته رسیدند، بسیار خوشحال شدند و پروردگارشان را شکر کردند و در آن پیاده شدند؛ دو روز گذشت؛ پس کسی را در جزیره نیافتند و کسی برای نجاتشان نیامد.`
+      },
+      {
+        ar: `قالَ لَهُمُ الْأُسْتاذُ: «یا شَبابُ، عَلَیْکُمْ بِالْمُحاوَلَةِ. اسْمَعوا کَلامی وَ اعْمَلوا بِهِ، کَأَنَّهُ ما حَدَثَ شَیْءٌ. عَلَیْکُمْ بِمُواصَلَةِ أَبْحاثِکُمْ.»`,
+        fa: `استاد به آن‌ها گفت: «ای جوانان، بر شما باد تلاش کردن. سخنم را بشنوید و به آن عمل کنید، گویی هیچ اتفاقی نیفتاده است. بر شما باد ادامۀ پژوهش‌هایتان.»`
+      },
+      {
+        ar: `ثُمَّ قَسَّمَهُمْ إِلیٰ أَرْبَعَةِ أَفْرِقَةٍ: «یا طُلّابُ، ابْحَثوا عَنْ صَیْدٍ وَ اجْمَعُوا الْحَطَبَ.» / «یا طالِبانِ، اجْلِبا بَعْضَ الْأَشْیاءِ الضَّروریَّةِ مِنَ السَّفینَةِ.» / «یا طالِباتُ، اطْبُخْنَ طَعاماً.» / «یا طالِبَتانِ، ابْحَثا عَنْ مَوادَّ غِذائیَّةٍ.»`,
+        fa: `سپس آن‌ها را به چهار گروه تقسیم کرد: به دانشجویان پسر: «به دنبال شکار بگردید و هیزم جمع کنید.» به دو دانشجوی پسر: «برخی وسایل ضروری را از کشتی بیاورید.» به دانشجویان دختر: «غذایی بپزید.» به دو دانشجوی دختر: «به دنبال مواد غذایی بگردید.»`
+      },
+      {
+        ar: `ثُمَّ قالَ لِلْجَمیعِ: «﴿اصْبِرُوا إِنَّ اللّٰهَ مَعَ الصّابِرینَ﴾» مَضیٰ أُسْبوعٌ. فی یَوْمٍ مِنَ الْأَیّامِ نَزَلَ مَطَرٌ شَدیدٌ وَ أَصابَتْ صاعِقَةٌ سَفینَتَهُمْ فَاحْتَرَقَتْ. قالَ الطُّلّابُ: «لا رَجاءَ لِنَجاتِنا.» فَقَرَأَ الْأُسْتاذُ هٰذِهِ الْآیَةَ: «﴿یا أَیُّهَا الَّذینَ آمَنوا اصْبِروا﴾» حَزِنَ الطُّلّابُ وَ قالوا: «فَقَدْنا سَفینَتَنا.»`,
+        fa: `سپس به همه گفت: «شکیبا باشید؛ بی‌گمان خداوند با شکیبایان است.» یک هفته گذشت. روزی باران شدیدی بارید و صاعقه‌ای به کشتی‌شان خورد و آتش گرفت. دانشجویان گفتند: «امیدی به نجاتمان نیست.» استاد این آیه را خواند: «ای کسانی که ایمان آورده‌اید، شکیبا باشید.» دانشجویان اندوهگین شدند و گفتند: «کشتی‌مان را از دست دادیم.»`
+      }
+    ];
+
+    const GRAMMAR_ROWS = [
+      { person: `جمع مذکر مخاطب`, mudari: `تَفْعَلونَ (انجام می‌دهید)`, amr: `اِفْعَلوا (انجام بدهید)`, example: `تَرْحَمونَ ← اِرْحَموا / تَشْکُرونَ ← اُشْکُروا` },
+      { person: `جمع مؤنث مخاطب`, mudari: `تَفْعَلْنَ (انجام می‌دهید)`, amr: `اِفْعَلْنَ (انجام بدهید)`, example: `تَصْعَدْنَ ← اِصْعَدْنَ / تَرْسُمْنَ ← اُرْسُمْنَ` },
+      { person: `مثنای مذکر مخاطب`, mudari: `تَفْعَلانِ (انجام می‌دهید)`, amr: `اِفْعَلا (انجام بدهید)`, example: `تَنْزِلانِ ← اِنْزِلا / تَسْجُدانِ ← اُسْجُدا` },
+      { person: `مثنای مؤنث مخاطب`, mudari: `تَفْعَلانِ (انجام می‌دهید)`, amr: `اِفْعَلا (انجام بدهید)`, example: `تَقْبَلانِ ← اِقْبَلا / تَبْحَثانِ ← اِبْحَثا` }
+    ];
+
+    const WISDOM_LIST = [
+      {
+        title: `حکمت تعادل دنیا و آخرت`,
+        ar: `اِعْمَلْ لِدُنْیاکَ کَأَنَّکَ تَعیشُ أَبَداً وَ اعْمَلْ لِآخِرَتِکَ کَأَنَّکَ تَموتُ غَداً.`,
+        fa: `برای دنیایت چنان کار کن که گویی تا ابد زندگی می‌کنی، و برای آخرتت چنان کار کن که گویی فردا می‌میری.`,
+        note: `توصیه به تلاش سازنده در زندگی دنیوی در کنار آمادگی دائمی معنوی برای آخرت.`
+      },
+      {
+        title: `آیۀ آرامش و توکل (سورۀ توبه، آیۀ ۴۰)`,
+        ar: `لا تَحْزَنْ إِنَّ اللّٰهَ مَعَنا`,
+        fa: `اندوهگین مباش؛ بی‌گمان خداوند با ماست.`,
+        note: `یادآوری همراهی همیشگی خداوند در سختی‌ها و پرهیز از ناامیدی.`
+      },
+      {
+        title: `حدیث مهار خشم`,
+        ar: `إِذا غَضِبْتَ فَاسْکُتْ.`,
+        fa: `هنگامی که خشمگین شدی، پس سکوت کن.`,
+        note: `فعل «اسْکُتْ» فعل امر مفرد مذکر مخاطب است و کلید کنترل خشم را سکوت معرفی می‌کند.`
+      },
+      {
+        title: `حدیث ارزش دانش‌آموزی`,
+        ar: `اُطْلُبُوا الْعِلْمَ وَلَوْ بِالصّینِ؛ فَإِنَّ طَلَبَ الْعِلْمِ فَریضَةٌ.`,
+        fa: `دانش را بجویید هرچند در چین باشد؛ زیرا دانش‌آموزی واجب است.`,
+        note: `«اُطْلُبُوا» فعل امر جمع مذکر مخاطب است که اهمیت علم‌آموزی را بدون مرز جغرافیایی نشان می‌دهد.`
+      },
+      {
+        title: `حدیث مقام والای مادر`,
+        ar: `اَلْجَنَّةُ تَحْتَ أَقْدامِ الْأُمَّهاتِ.`,
+        fa: `بهشت زیر گام‌های مادران است.`,
+        note: `تکریم مقام مادر و پیوند رضایت الهی با نیکی به مادران.`
+      },
+      {
+        title: `حکمت کلید گشایش (عنوان داستان درس)`,
+        ar: `اَلصَّبْرُ مِفْتاحُ الْفَرَجِ.`,
+        fa: `شکیبایی کلید گشایش (رهایی از سختی) است.`,
+        note: `شکیبایی و تلاش همراه با توکل، درهای بستۀ دشواری را به سوی رهایی باز می‌کند.`
+      },
+      {
+        title: `حکمت پشتکار و مداومت`,
+        ar: `مَنْ قَرَعَ باباً وَ لَجَّ وَلَجَ.`,
+        fa: `هر کس دری را بکوبد و پافشاری کند، سرانجام وارد می‌شود.`,
+        note: `تأکید بر پیگیری مداوم و ناامید نشدن در مسیر هدف.`
+      }
+    ];
+
+    const STAGES = [
+      { id: `vocab`, num: 1, title: `واژه‌شناسی و المعجم`, desc: `تسلط کامل بر ۲۵ واژۀ جدید درس چهارم با بازی کارت‌های جورکردنی، معما و چندگزینه‌ای.`, domain: `واژگان المعجم`, sticker: `کاپیتان المعجم` },
+      { id: `story`, num: 2, title: `داستان «الصَّبْرُ مِفْتاحُ الْفَرَجِ»`, desc: `ماجرای سفر علمی ۱۲ دانشجو و استادشان؛ ترتیب رویدادها، گروه‌بندی و پیام اخلاقی.`, domain: `درک متن داستان`, sticker: `همسفر صبور` },
+      { id: `grammar`, num: 3, title: `قواعد فعل امر مثنی و جمع`, desc: `تبدیل مضارع به امر (افعلوا، افعلن، افعلا)، حرکت همزه و تفاوت‌های دستوری و معنایی.`, domain: `قواعد فعل امر`, sticker: `استاد فعل امر` },
+      { id: `wisdom`, num: 4, title: `آیات، احادیث و حکمت‌ها`, desc: `بخش ویژه: مطالعۀ متن عربی و ترجمۀ روان آیات و روایات درس و تحلیل مفهومی آن‌ها.`, domain: `آیات و احادیث`, sticker: `جوینده حکمت` },
+      { id: `capstone`, num: 5, title: `چالش جامع کشتی دانش‌آموزان`, desc: `مرحله نهایی ترکیبی با پازل جمله، تطبیق آیات تمرین‌ها و پرسش تشریحی کاپیتان.`, domain: `تحلیل جامع و تشریحی`, sticker: `ستاره سفینة الطلاب` }
+    ];
+
+    const BADGES_DEF = [
+      { id: `badge_vocab`, title: `نشان کاپیتان المعجم`, desc: `تکمیل مرحلۀ اول و شناخت واژگان جدید`, color: `var(--primary)`, icon: `book` },
+      { id: `badge_story`, title: `نشان همسفر صبور`, desc: `تکمیل مرحلۀ داستان ۱۲ دانشجو`, color: `var(--secondary)`, icon: `ship` },
+      { id: `badge_grammar`, title: `نشان استادِ فعل امر`, desc: `تکمیل مرحلۀ قواعد افعلوا، افعلن، افعلا`, color: `var(--tertiary)`, icon: `sparkles` },
+      { id: `badge_wisdom`, title: `نشان جوینده‌ی حکمت`, desc: `تکمیل بخش ویژۀ آیات، احادیث و حکمت‌ها`, color: `var(--data-4)`, icon: `sun` },
+      { id: `badge_speed`, title: `نشان ناخدای سرعت`, desc: `ثبت ۳ پاسخ درستِ متوالی در آزمون`, color: `var(--primary)`, icon: `zap` },
+      { id: `badge_star`, title: `نشان ستارۀ سَفینَةُ الطُّلّابِ`, desc: `تکمیل هر ۵ مرحله یا کسب ۲۵۰ امتیاز`, color: `var(--secondary)`, icon: `crown` }
+    ];
+
+    // All questions strictly follow the 6 allowed formats — ZERO fill-in-the-blank questions!
+    const QUESTIONS = [
+      // ---------------- STAGE 1: VOCABULARY (25 WORDS) ----------------
+      {
+        id: `v1`, stage: `vocab`, type: `match`, difficulty: `easy`, domain: `واژگان المعجم`,
+        prompt: `جورکردنی کارت‌ها: هر واژۀ عربی از المعجم را به معنای دقیق فارسی آن متصل کنید.`,
+        pairs: [
+          { left: `میاه (مفرد: ماء)`, right: `آب‌ها` },
+          { left: `ریاح (مفرد: ریح)`, right: `بادها` },
+          { left: `مَطَر (جمع: أَمْطار)`, right: `باران` },
+          { left: `دُخان`, right: `دود` },
+          { left: `نَباتات (مفرد: نَبات)`, right: `گیاهان` }
+        ],
+        explanation: `هر پنج واژه از نام‌های طبیعی المعجم درس چهارم هستند: «میاه» جمع «ماء» (آب‌ها)، «ریاح» جمع «ریح» (بادها)، «مَطَر» (باران)، «دُخان» (دود) و «نَباتات» جمع «نَبات» (گیاهان).`
+      },
+      {
+        id: `v2`, stage: `vocab`, type: `mcq`, difficulty: `easy`, domain: `واژگان المعجم`,
+        prompt: `معنای درست واژۀ «بَغْتَةً» و مترادف آن در داستان درس چهارم کدام گزینه است؟`,
+        options: [
+          `ناگهان — مترادف «فَجْأَةً»`,
+          `آرام‌آرام — مترادف «قَلیلاً»`,
+          `دیرهنگام — مترادف «بَعیدَةً»`,
+          `آن‌گاه — مترادف «إِذْ»`
+        ],
+        correct: 0,
+        explanation: `واژۀ «بَغْتَةً» به معنای «ناگهان» است و در متون درس هم‌معنای «فَجْأَةً» به کار می‌رود. واژۀ «إِذْ» به معنای «آن‌گاه» است.`
+      },
+      {
+        id: `v3`, stage: `vocab`, type: `tf`, difficulty: `easy`, domain: `واژگان المعجم`,
+        prompt: `در عبارت «أَفْرِقَة» که در جملۀ «قَسَّمَهُمْ إِلیٰ أَرْبَعَةِ أَفْرِقَةٍ» آمده است، «أَفْرِقَة» واژۀ مفرد به معنای «یک گروه» و «فَریق» جمع آن است.`,
+        correct: false,
+        explanation: `نادرست! برعکس است: «فَریق» مفرد (به معنای گروه یا تیم) و «أَفْرِقَة» جمع مکسر آن به معنای «تیم‌ها و گروه‌ها» است.`
+      },
+      {
+        id: `v4`, stage: `vocab`, type: `puzzle`, puzzleMode: `riddle`, difficulty: `medium`, domain: `واژگان المعجم`,
+        prompt: `معمای التمرین الأول کتاب درسی: عبارتِ «بِلادٌ کَبیرَةٌ جِدّاً فی شَرقِ آسیا» به کدام واژۀ جدید المعجم اشاره دارد؟ روی کارت درست بزنید.`,
+        riddleClue: `کشوری بسیار بزرگ در شرق آسیا که نامش در حدیث معروف دانش‌آموزی نیز آمده است.`,
+        options: [`الصّین`, `الْجامِعَة`, `الْحَرْب`, `الصّاعِقَة`],
+        correct: 0,
+        explanation: `پاسخ درست «الصّین» (کشور چین) است. در التمرین الأول کتاب درسی دقیقاً این تعریف برای «الصّین» آورده شده است.`
+      },
+      {
+        id: `v5`, stage: `vocab`, type: `match`, difficulty: `medium`, domain: `واژگان المعجم`,
+        prompt: `جورکردنی افعال جدید المعجم: هر فعل ماضی را به معنای دقیق فارسی و مضارع آن وصل کنید.`,
+        pairs: [
+          { left: `عَصَفَ (مضارع: یَعْصِفُ)`, right: `وزید` },
+          { left: `انْکَسَرَ (مضارع: یَنْکَسِرُ)`, right: `شکسته شد` },
+          { left: `احْتَرَقَ (مضارع: یَحْتَرِقُ)`, right: `آتش گرفت` },
+          { left: `فَقَدَ (مضارع: یَفْقِدُ)`, right: `از دست داد` },
+          { left: `صَرَخَ (مضارع: یَصْرُخُ)`, right: `فریاد زد` }
+        ],
+        explanation: `این ۵ فعل ستون فقرات ماجرای طوفان و آتش‌سوزی کشتی هستند: عَصَفَ (وزید)، انْکَسَرَ (شکسته شد)، احْتَرَقَ (آتش گرفت)، فَقَدَ (از دست داد) و صَرَخَ (فریاد زد).`
+      },
+      {
+        id: `v6`, stage: `vocab`, type: `mcq`, difficulty: `medium`, domain: `واژگان المعجم`,
+        prompt: `در تمرین واژه‌شناسی کتاب، توضیح «إِدامَةُ الْعَمَلِ وَ الِاسْتِمْرارُ عَلَیْهِ» (ادامه دادن کار و پایداری بر آن) مربوط به کدام واژۀ جدید است؟`,
+        options: [`مُواصَلَة`, `أَداء`, `تَقْتَرِبُ مِنّا`, `مَضیٰ`],
+        correct: 0,
+        explanation: `«مُواصَلَة» به معنای «ادامه دادن» دقیقاً با عبارت «إِدامَةُ الْعَمَلِ وَ الِاسْتِمْرارُ عَلَیْهِ» تعریف شده است. «أَداء» به معنای به جا آوردن، «تَقْتَرِبُ مِنّا» به معنای به ما نزدیک می‌شود و «مَضیٰ» یعنی گذشت.`
+      },
+      {
+        id: `v7`, stage: `vocab`, type: `conceptual`, difficulty: `hard`, domain: `واژگان المعجم`,
+        prompt: `تحلیل مفهومی سایر واژگان المعجم: کدام گزینه معنای دقیقِ هر چهار واژۀ «أَبْحاث»، «شَباب»، «أَصابَ» و «حَرْب» را به درستی کنار هم آورده است؟`,
+        options: [
+          `أَبْحاث: پژوهش‌ها | شَباب: جوانان | أَصابَ: برخورد کرد | حَرْب: جنگ`,
+          `أَبْحاث: کشتی‌ها | شَباب: استادان | أَصابَ: صبر کرد | حَرْب: دریا`,
+          `أَبْحاث: پژوهش‌ها | شَباب: صخره‌ها | أَصابَ: گذشت | حَرْب: دود`,
+          `أَبْحاث: دانشکده‌ها | شَباب: جوانان | أَصابَ: انجام داد | حَرْب: باران`
+        ],
+        correct: 0,
+        explanation: `«أَبْحاث» جمع «بَحْث» به معنای پژوهش‌ها، «شَباب» جمع/معادل جوانان (مفرد: شابّ)، «أَصابَ» به معنای برخورد کرد (مضارع: یُصیبُ) و «حَرْب» به معنای جنگ (حَربیَّة: جنگی) است. همچنین به خاطر بسپارید: «جامِعَة» یعنی دانشگاه، «مُحاوَلَة» یعنی تلاش کردن و «فَرَج» یعنی گشایش.`
+      },
+
+      // ---------------- STAGE 2: STORY ----------------
+      {
+        id: `s1`, stage: `story`, type: `mcq`, difficulty: `easy`, domain: `درک متن داستان`,
+        prompt: `بر اساس متن داستان «الصَّبْرُ مِفْتاحُ الْفَرَجِ»، دوازده دانشجوی دانشگاه به همراه استادشان با چه هدفی به سفر دریایی رفتند؟`,
+        options: [
+          `سفر علمی برای تهیۀ پژوهش‌هایی دربارۀ ماهی‌ها`,
+          `سفر تفریحی برای یافتن جزیره‌ای ناشناخته`,
+          `مسابقۀ قایق‌رانی بین چهار تیم دانشگاه`,
+          `تجارت مواد غذایی و هیزم به کشور چین`
+        ],
+        correct: 0,
+        explanation: `در خط دوم داستان آمده است: «ذَهَبَ اثْناعَشَرَ طالِباً مِنْ طُلّابِ الْجامِعَةِ مَعَ أُسْتاذِهِمْ إِلیٰ سَفْرَةٍ عِلْمیَّةٍ لِتَهْیِئَةِ أَبْحاثٍ عَنِ الْأَسْماکِ» (برای تهیۀ پژوهش‌هایی دربارۀ ماهی‌ها به سفری علمی رفتند).`
+      },
+      {
+        id: `s2`, stage: `story`, type: `tf`, difficulty: `easy`, domain: `درک متن داستان`,
+        prompt: `در آغاز سفر دریایی، دریا بسیار طوفانی بود و به محض برخورد کشتی به صخره، کشتی کاملاً غرق شد.`,
+        correct: false,
+        explanation: `نادرست! در آغاز سفر آب‌های دریا آرام بود («کانَتْ میاهُ الْبَحْرِ هادِئَةً»)؛ سپس ناگهان ابر و باد شدید آمد، کشتی به صخره خورد و کمی شکست، اما غرق نشد («اَلسَّفینَةُ انْکَسَرَتْ قَلیلاً وَلٰکِنَّها ما غَرِقَتْ»).`
+      },
+      {
+        id: `s3`, stage: `story`, type: `match`, difficulty: `medium`, domain: `درک متن داستان`,
+        prompt: `جورکردنی مأموریت‌ها: استاد دانشجویان را به ۴ گروه تقسیم کرد. هر گروه را به دستور و مأموریت خودش وصل کنید.`,
+        pairs: [
+          { left: `گروه اول (یا طُلّابُ)`, right: `ابْحَثوا عَنْ صَیْدٍ وَ اجْمَعُوا الْحَطَبَ (شکار و هیزم)` },
+          { left: `گروه دوم (یا طالِبانِ)`, right: `اجْلِبا بَعْضَ الْأَشْیاءِ الضَّروریَّةِ (وسایل ضروری از کشتی)` },
+          { left: `گروه سوم (یا طالِباتُ)`, right: `اطْبُخْنَ طَعاماً (پختن غذا)` },
+          { left: `گروه چهارم (یا طالِبَتانِ)`, right: `ابْحَثا عَنْ مَوادَّ غِذائیَّةٍ (جستجوی مواد غذایی)` }
+        ],
+        explanation: `استاد دقیقاً بر اساس ترکیب جنسیت و تعداد دانشجویان از ۴ صیغۀ فعل امر استفاده کرد: «طُلّاب» (جمع مذکر: ابحثوا و اجمعوا)، «طالبانِ» (مثنی مذکر: اجلبا)، «طالبات» (جمع مؤنث: اطبخنَ) و «طالبتانِ» (مثنی مؤنث: ابحثا).`
+      },
+      {
+        id: `s4`, stage: `story`, type: `puzzle`, puzzleMode: `order`, difficulty: `medium`, domain: `درک متن داستان`,
+        prompt: `پازل ترتیب زمانی رویدادهای داستان: چهار کارت زیر را از رویداد نخست تا رویداد چهارم به ترتیب بچینید.`,
+        items: [
+          `۱. حرکت ۱۲ دانشجو و استاد در آب‌های آرام دریا`,
+          `۲. وزش بادهای شدید و برخورد کشتی به صخره`,
+          `۳. رسیدن به جزیرۀ ناشناخته و شکرگزاری به درگاه خدا`,
+          `۴. تقسیم دانشجویان به ۴ گروه و خواندن آیۀ صبر پس از آتش‌سوزی کشتی`
+        ],
+        explanation: `ترتیب دقیق وقایع داستان: ابتدا دریا آرام بود؛ سپس طوفان شد و کشتی به صخره خورد؛ سپس به جزیرۀ ناشناخته رسیدند و شکر کردند؛ دو روز گذشت و استاد آن‌ها را به ۴ گروه تقسیم کرد و یک هفته بعد با برخورد صاعقه و آتش گرفتن کشتی، استاد آیۀ صبر را خواند.`
+      },
+      {
+        id: `s5`, stage: `story`, type: `conceptual`, difficulty: `hard`, domain: `درک متن داستان`,
+        prompt: `تحلیل مفهومی: هنگامی که پس از دو روز کسی به نجاتشان نیامد و سپس کشتی هم بر اثر صاعقه آتش گرفت، استاد چه راهبردی را در برابر ناامیدی دانشجویان در پیش گرفت؟`,
+        options: [
+          `تلفیق تلاش عملی و کارگروهی («عَلَیْکُمْ بِالْمُحاوَلَةِ») با توکل و شکیبایی قرآنی («اصْبِرُوا إِنَّ اللّٰهَ مَعَ الصّابِرینَ»)`,
+          `رها کردن پژوهش‌ها و نشستن در ساحل تا رسیدن کمک بدون هیچ تلاشی`,
+          `سرزنش دانشجویان به خاطر شکستن کشتی در برخورد با صخره`,
+          `تلاش برای شنا کردن به سمت ساحل کشور چین`
+        ],
+        correct: 0,
+        explanation: `زیبایی تربیتی داستان در پیوند «تلاش و ادامۀ کار علمی» با «صبر و امید به خدا» است. استاد هم دستور تلاش و تقسیم کار داد و هم در اوج بحران با آیۀ صبر دل‌های آن‌ها را آرام کرد.`
+      },
+      {
+        id: `s6`, stage: `story`, type: `descriptive`, difficulty: `hard`, domain: `درک متن داستان`,
+        prompt: `پرسش تشریحی: چرا استاد در لحظۀ ناامیدی دانشجویان («لا رَجاءَ لِنَجاتِنا» و «فَقَدْنا سَفینَتَنا») آیۀ صبر را تلاوت کرد و پیام عنوان «الصَّبْرُ مِفْتاحُ الْفَرَجِ» در زندگی علمی و روزمره چیست؟`,
+        keywords: [`صبر`, `شکیبایی`, `امید`, `تلاش`, `گشایش`, `فرج`, `خدا`, `ناامید`, `نجات`, `مشکل`, `سختی`],
+        modelAnswer: `استاد با تلاوت آیۀ «اصبِروا إِنَّ اللّٰهَ مَعَ الصّابِرینَ» به دانشجویان آموخت که در سخت‌ترین بحران‌ها نباید امید خود را از دست بدهند؛ زیرا شکیبایی همراه با تلاش و کارگروهی، کلید گشایش و رهایی از دشواری‌هاست (الصَّبْرُ مِفْتاحُ الْفَرَجِ).`,
+        explanation: `نکتۀ کلیدی در پاسخ شما توجه به پیوند میان «صبر فعال (همراه با تلاش)»، «توکل به همراهی خداوند» و «رهایی از بن‌بست سختی‌ها (فرج)» است.`
+      },
+
+      // ---------------- STAGE 3: GRAMMAR (IMPERATIVE VERBS) ----------------
+      {
+        id: `g1`, stage: `grammar`, type: `mcq`, difficulty: `easy`, domain: `قواعد فعل امر`,
+        prompt: `فعل امرِ صحیح از فعل مضارعِ «تَشْکُرونَ» (شما پسران تشکر می‌کنید) کدام گزینه است؟`,
+        options: [`اُشْکُروا`, `اِشْکُروا`, `تَشْکُروا`, `اُشْکُرْنَ`],
+        correct: 0,
+        explanation: `برای ساخت امر جمع مذکر از «تَشْکُرونَ»: «تَـ» اول و «نَ» آخر را حذف می‌کنیم و الفِ جمع می‌گذاریم. چون حرف دوم ریشه (کُ) ضمه‌دار است، همزۀ امر نیز ضمه‌دار (اُ) می‌شود: «اُشْکُروا» (تشکر کنید).`
+      },
+      {
+        id: `g2`, stage: `grammar`, type: `tf`, difficulty: `easy`, domain: `قواعد فعل امر`,
+        prompt: `فعل امر «اِقْبَلا» فقط برای خطاب به دو پسر (مثنای مذکر) استفاده می‌شود و برای دو دختر باید فعل امر دیگری بسازیم.`,
+        correct: false,
+        explanation: `نادرست! در زبان عربی فعل امرِ مثنای مخاطب برای دو پسر و دو دختر یکسان است: «تَفْعَلانِ ← اِفْعَلا». بنابراین «اِقْبَلا» (بپذیرید) هم برای دو مرد و هم برای دو زن به کار می‌رود.`
+      },
+      {
+        id: `g3`, stage: `grammar`, type: `match`, difficulty: `medium`, domain: `قواعد فعل امر`,
+        prompt: `جورکردنی قواعد: هر فعل مضارع را به شکل صحیحِ فعل امر آن متصل کنید.`,
+        pairs: [
+          { left: `تَرْحَمونَ (جمع مذکر)`, right: `اِرْحَموا (رحم کنید)` },
+          { left: `تَصْعَدْنَ (جمع مؤنث)`, right: `اِصْعَدْنَ (بالا بیایید)` },
+          { left: `تَنْزِلانِ (مثنی)`, right: `اِنْزِلا (پایین بیایید)` },
+          { left: `تَرْسُمْنَ (جمع مؤنث)`, right: `اُرْسُمْنَ (نقاشی کنید)` },
+          { left: `تَسْجُدانِ (مثنی)`, right: `اُسْجُدا (سجده کنید)` }
+        ],
+        explanation: `به حرکت همزۀ آغازین دقت کنید: در «تَرْحَمونَ»، «تَصْعَدْنَ» و «تَنْزِلانِ» عین‌الفعل فتحه یا کسره دارد، پس همزه مکسور (اِ) است. در «تَرْسُمْنَ» و «تَسْجُدانِ» عین‌الفعل ضمه دارد، پس همزه مضموم (اُ) است.`
+      },
+      {
+        id: `g4`, stage: `grammar`, type: `puzzle`, puzzleMode: `order`, difficulty: `medium`, domain: `قواعد فعل امر`,
+        prompt: `پازل جمله‌سازی: واژگان به هم ریختۀ زیر را طوری کنار هم بچینید که ترجمۀ جملۀ تمرین کتاب «ای دو دانشجو، پیش از ناهار دست‌هایتان را بشویید» ساخته شود.`,
+        items: [`یا طالِبانِ،`, `اِغْسِلا`, `أَیْدیَکُما`, `قَبْلَ`, `الْغَداءِ.`],
+        explanation: `ترکیب دقیق جملۀ کتاب درسی: «یا طالِبانِ، اِغْسِلا أَیْدیَکُما قَبْلَ الْغَداءِ.» فعل «اِغْسِلا» امر مثنی و «کُما» ضمیر مثنای «شما دو نفر» است.`
+      },
+      {
+        id: `g5`, stage: `grammar`, type: `conceptual`, difficulty: `hard`, domain: `قواعد فعل امر`,
+        prompt: `تحلیل مقایسه‌ای مضارع و امر: چرا در «تَصْعَدْنَ ← اِصْعَدْنَ» (جمع مؤنث) نون پایانی حذف نمی‌شود، اما در «تَصْعَدونَ ← اِصْعَدوا» (جمع مذکر) نون پایانی حذف می‌گردد؟`,
+        options: [
+          `زیرا «نَ» در جمع مؤنث ضمیر فاعلی (نون نسوه) و بخش جدایی‌ناپذیر شناسه است، اما «نَ» در «تَفْعَلونَ» علامت رفع مضارع است و در امر حذف می‌شود`,
+          `زیرا جمع مؤنث اصلاً فعل امر ندارد و همان مضارع خوانده می‌شود`,
+          `زیرا در جمع مذکر به جای نون، همزه به آخر فعل اضافه می‌شود`,
+          `هیچ تفاوت دستوری وجود ندارد و فقط به دلیل آهنگ کلام است`
+        ],
+        correct: 0,
+        explanation: `بسیار دقیق! در «تَفْعَلْنَ»، حرف «نَ» ضمیر جمع مؤنث است و در فعل امر («اِفْعَلْنَ») باقی می‌ماند؛ اما در «تَفْعَلونَ» و «تَفْعَلانِ»، «نَ / نِ» علامت رفع مضارع است که هنگام ساخت امر حذف می‌شود.`
+      },
+      {
+        id: `g6`, stage: `grammar`, type: `descriptive`, difficulty: `hard`, domain: `قواعد فعل امر`,
+        prompt: `پرسش تشریحی قواعد: دو تفاوت مهمِ «تَفْعَلونَ» (فعل مضارع) و «اِفْعَلوا» (فعل امر) را از نظر «ساختار ظاهری» و «معنا» بنویسید و بفرمایید همزۀ امر چه زمانی «اُ» و چه زمانی «اِ» تلفظ می‌شود؟`,
+        keywords: [`ت`, `حذف`, `نون`, `همزه`, `الف`, `درخواست`, `می`, `ضمه`, `فتحه`, `کسره`, `عین`, `امر`, `مضارع`],
+        modelAnswer: `۱. از نظر ساختار: در تبدیل «تَفْعَلونَ» به «اِفْعَلوا»، «تَـ» از آغاز و «نَ» از پایان حذف می‌شود، همزۀ امر در ابتدا و الف جمع در پایان اضافه می‌شود. ۲. از نظر معنا: مضارع بیانگر کار در زمان حال/آینده («انجام می‌دهید») و امر درخواست انجام کار («انجام بدهید») است. ۳. حرکت همزه: اگر حرف ماقبل آخر (عین‌الفعل) ضمه‌دار باشد همزه «اُ» و اگر فتحه یا کسره‌دار باشد «اِ» تلفظ می‌شود.`,
+        explanation: `تسلط بر این سه نکته (تغییر ساختاری، تغییر معنایی، و قاعدۀ حرکت همزه) تمام قواعد فعل امر درس چهارم را پوشش می‌دهد.`
+      },
+
+      // ---------------- STAGE 4: SPECIAL QURANIC VERSES, HADITHS & WISDOMS ----------------
+      {
+        id: `w1`, stage: `wisdom`, type: `conceptual`, difficulty: `medium`, domain: `آیات و احادیث`,
+        wisdom: {
+          ar: `اِعْمَلْ لِدُنْیاکَ کَأَنَّکَ تَعیشُ أَبَداً وَ اعْمَلْ لِآخِرَتِکَ کَأَنَّکَ تَموتُ غَداً.`,
+          fa: `برای دنیایت چنان کار کن که گویی تا ابد زندگی می‌کنی، و برای آخرتت چنان کار کن که گویی فردا می‌میری.`
+        },
+        prompt: `سؤال تحلیلی و مفهومی: این سخن حکمت‌آمیز چه الگویی برای برنامه‌ریزی زندگی انسان ارائه می‌دهد؟`,
+        options: [
+          `تلاش مسئولانه، بلندمدت و آبادانی دنیا همگام با آمادگی فوری و پیوستۀ معنوی برای آخرت`,
+          `رها کردن کامل کار و تلاش دنیوی به خاطر نزدیک بودن مرگ`,
+          `بی‌توجهی به آخرت تا زمانی که در دنیا زندگی می‌کنیم`,
+          `به تعویق انداختن کارهای نیک به سال‌های پایانی عمر`
+        ],
+        correct: 0,
+        explanation: `تشبیه «گویی تا ابد زنده می‌مانی» انگیزۀ کار عمیق، یادگیری و سازندگی در دنیا را زنده می‌کند و «گویی فردا می‌میری» انسان را از تنبلی و گناه بازداشته و برای آخرت آماده نگه می‌دارد.`
+      },
+      {
+        id: `w2`, stage: `wisdom`, type: `mcq`, difficulty: `easy`, domain: `آیات و احادیث`,
+        wisdom: {
+          ar: `لا تَحْزَنْ إِنَّ اللّٰهَ مَعَنا`,
+          fa: `اندوهگین مباش؛ بی‌گمان خداوند با ماست.`
+        },
+        prompt: `سؤال مفهومی: این آیۀ شریفه (سورۀ توبه، آیۀ ۴۰) چگونه روحیۀ انسان را در لحظات بحرانی دگرگون می‌کند و چه ارتباطی با ماجرای کشتی دانشجویان دارد؟`,
+        options: [
+          `باوری عمیق می‌آفریند که انسان در تنهایی و خطر بی‌یاور نیست و همین آرامش، راه چاره‌جویی را باز می‌کند`,
+          `به انسان می‌گوید در سختی‌ها هیچ تلاشی نکند و فقط صبر نماید`,
+          `نشان می‌دهد که انسان مؤمن هرگز دچار مشکل و طوفان نمی‌شود`,
+          `فقط مخصوص مسافران دریا است و در زندگی روزمره کاربرد ندارد`
+        ],
+        correct: 0,
+        explanation: `ایمان به معیت الهی («إِنَّ اللّٰهَ مَعَنا») ترس و یأس را به آرامش تبدیل می‌کند؛ دقیقاً همان آرامشی که استاد با تلاوت آیۀ «إِنَّ اللّٰهَ مَعَ الصّابِرینَ» به دانشجویان داد.`
+      },
+      {
+        id: `w3`, stage: `wisdom`, type: `tf`, difficulty: `easy`, domain: `آیات و احادیث`,
+        wisdom: {
+          ar: `إِذا غَضِبْتَ فَاسْکُتْ.`,
+          fa: `هنگامی که خشمگین شدی، پس سکوت کن.`
+        },
+        prompt: `سؤال تحلیلی: بر اساس این حدیث نبوی، در لحظۀ خشم باید با صدای بلند پاسخ داد تا حق خود را گرفت، و واژۀ «اسْکُتْ» در این حدیث یک فعل مضارع است.`,
+        correct: false,
+        explanation: `نادرست! این حدیث دقیقاً برعکس، «سکوت» را سپر مهار خشم معرفی می‌کند تا انسان سخنی نگوید که پشیمانی بیاورد. همچنین «اسْکُتْ» فعل امر مفرد مذکر مخاطب (از «تَسْکُتُ») به معنای «سکوت کن» است.`
+      },
+      {
+        id: `w4`, stage: `wisdom`, type: `conceptual`, difficulty: `medium`, domain: `آیات و احادیث`,
+        wisdom: {
+          ar: `اُطْلُبُوا الْعِلْمَ وَلَوْ بِالصّینِ؛ فَإِنَّ طَلَبَ الْعِلْمِ فَریضَةٌ.`,
+          fa: `دانش را بجویید هرچند در چین باشد؛ زیرا دانش‌آموزی (طلب علم) واجب است.`
+        },
+        prompt: `سؤال تحلیلی: چرا پیامبر اکرم (ص) عبارت «وَلَوْ بِالصّینِ» را به کار برده‌اند و فعل «اُطْلُبُوا» مخاطب چه کسانی است؟`,
+        options: [
+          `برای نشان دادن این که دوری راه و سختی سفر نباید مانع دانش‌آموزی شود؛ «اُطْلُبُوا» امر جمع مذکر مخاطب است`,
+          `چون در آن زمان فقط در کشور چین کتابخانه وجود داشت؛ «اُطْلُبُوا» فعل ماضی است`,
+          `برای توصیه به سفر تفریحی؛ «اُطْلُبُوا» امر جمع مؤنث است`,
+          `برای محدود کردن علم به زبان چینی؛ «اُطْلُبُوا» امر مثنی است`
+        ],
+        correct: 0,
+        explanation: `«چین» در جغرافیای قدیم نماد دورترین نقطۀ جهان بود؛ پس معنای حدیث این است که برای یادگیری علم باید از دشواری مسیر نهراسید. فعل «اُطْلُبُوا» (بجویید) امر جمع مذکر با همزۀ مضموم است.`
+      },
+      {
+        id: `w5`, stage: `wisdom`, type: `conceptual`, difficulty: `easy`, domain: `آیات و احادیث`,
+        wisdom: {
+          ar: `اَلْجَنَّةُ تَحْتَ أَقْدامِ الْأُمَّهاتِ.`,
+          fa: `بهشت زیر گام‌های مادران است.`
+        },
+        prompt: `سؤال مفهومی: مهم‌ترین پیام تربیتی این حدیث گران‌قدر برای نوجوانان و دانش‌آموزان کدام است؟`,
+        options: [
+          `احترام، خدمتگزاری و جلب رضایت مادر، زمینه‌ساز سعادت ابدی و خشنودی خداوند است`,
+          `پاداش نیکوکاران تنها در سفرهای علمی به دست می‌آید`,
+          `مادران نیازی به احترام ندارند و فقط دعا می‌کنند`,
+          `این عبارت دربارۀ زیبایی طبیعت و باغ‌ها سخن می‌گوید`
+        ],
+        correct: 0,
+        explanation: `در این حدیث بسیار مشهور، جایگاه رفیع مادر به قدری والا معرفی شده که راه رسیدن به بهشت در تکریم، نیکی و خشنودی مادران قرار داده شده است.`
+      },
+      {
+        id: `w6`, stage: `wisdom`, type: `puzzle`, puzzleMode: `order`, difficulty: `medium`, domain: `آیات و احادیث`,
+        wisdom: {
+          ar: `اَلصَّبْرُ مِفْتاحُ الْفَرَجِ.`,
+          fa: `شکیبایی کلید گشایش (رهایی از سختی) است.`
+        },
+        prompt: `پازل واژگان حکمت: اکنون که متن و ترجمه را مشاهده کردید، ترتیب درست ترکیب عربی این حکمت و ترجمۀ کلیدواژۀ «فَرَج» را بچینید.`,
+        items: [`اَلصَّبْرُ`, `مِفْتاحُ`, `الْفَرَجِ`, `← شکیبایی`, `کلید گشایش است.`],
+        explanation: `«اَلصَّبْرُ مِفْتاحُ الْفَرَجِ» هم نام داستان درس چهارم است و هم از زیباترین ضرب‌المثل‌های عربی؛ «مِفْتاح» به معنای کلید و «فَرَج» به معنای گشایش و رهایی از سختی است.`
+      },
+      {
+        id: `w7`, stage: `wisdom`, type: `descriptive`, difficulty: `hard`, domain: `آیات و احادیث`,
+        wisdom: {
+          ar: `مَنْ قَرَعَ باباً وَ لَجَّ وَلَجَ.`,
+          fa: `هر کس دری را بکوبد و پافشاری (مداومت) کند، سرانجام وارد می‌شود.`
+        },
+        prompt: `سؤال تحلیلی و تشریحی: با توجه به متن عربی و ترجمۀ این حکمت، رابطۀ آن را با دو واژۀ «مُحاوَلَة» (تلاش کردن) و «مُواصَلَة» (ادامه دادن) در داستان ۱۲ دانشجو توضیح دهید.`,
+        keywords: [`تلاش`, `پشتکار`, `ادامه`, `مداومت`, `پافشاری`, `ناامید`, `پیروزی`, `موفق`, `وارد`, `نتیجه`, `محاوله`, `مواصله`],
+        modelAnswer: `این حکمت می‌آموزد که کوبیدنِ یک بارِ در کافی نیست، بلکه «لَجَّ» (پافشاری و ادامه دادن) باعث «وَلَجَ» (ورود و موفقیت) می‌شود. در داستان درس نیز استاد با جملات «عَلَیْکُمْ بِالْمُحاوَلَةِ» و «مُواصَلَةِ أَبْحاثِکُمْ» دقیقاً همین پشتکار مداوم تا رسیدن به نتیجۀ نهایی را به دانشجویان آموخت.`,
+        explanation: `پاسخ کامل به پیوند میان سه رکن «آغاز تلاش (قَرَعَ)»، «مداومت و پافشاری (لَجَّ / مُواصَلَة)» و «رسیدن به هدف (وَلَجَ)» اشاره می‌کند.`
+      },
+
+      // ---------------- STAGE 5: CAPTAIN CAPSTONE ----------------
+      {
+        id: `c1`, stage: `capstone`, type: `match`, difficulty: `medium`, domain: `تحلیل جامع و تشریحی`,
+        prompt: `جورکردنی جملات قرآنی و تمرینی درس چهارم: هر عبارت عربی کتاب درسی را به ترجمۀ دقیق آن متصل کنید.`,
+        pairs: [
+          { left: `اِذْکُروا نِعْمَةَ اللّٰهِ عَلَیْکُمْ`, right: `نعمت خداوند بر خود را یاد کنید` },
+          { left: `اُهْرُبْنَ مِنْ جَلیساتِ السّوءِ`, right: `از همنشینان بد دوری کنید (بگریزید)` },
+          { left: `اُسْجُدا لِلّٰهِ رَبِّ الْعالَمینَ`, right: `برای خداوند پروردگار جهانیان سجده کنید` },
+          { left: `اِرْسُمی صورَةَ الشَّهیدِ`, right: `تصویر شهید را نقاشی کن` }
+        ],
+        explanation: `تمام این جملات از بخش تمرین‌های ترجمۀ درس چهارم هستند که هر یک صیغۀ متفاوتی از فعل امر را تمرین می‌دهند (جمع مذکر، جمع مؤنث، مثنی، و مفرد مؤنث).`
+      },
+      {
+        id: `c2`, stage: `capstone`, type: `puzzle`, puzzleMode: `order`, difficulty: `hard`, domain: `تحلیل جامع و تشریحی`,
+        prompt: `پازل ترکیبی متن درس: عبارت‌های زیر را برای ساخت جملۀ کاملِ آغاز سفر علمی دانشجویان مرتب کنید.`,
+        items: [`ذَهَبَ`, `اثْناعَشَرَ طالِباً`, `إِلیٰ سَفْرَةٍ عِلْمیَّةٍ`, `لِتَهْیِئَةِ أَبْحاثٍ`, `عَنِ الْأَسْماکِ.`],
+        explanation: `جملۀ کامل کتاب: «ذَهَبَ اثْناعَشَرَ طالِباً إِلیٰ سَفْرَةٍ عِلْمیَّةٍ لِتَهْیِئَةِ أَبْحاثٍ عَنِ الْأَسْماکِ.»`
+      },
+      {
+        id: `c3`, stage: `capstone`, type: `mcq`, difficulty: `hard`, domain: `تحلیل جامع و تشریحی`,
+        prompt: `در جملۀ «یا طالِباتُ، اُطْبُخْنَ طَعاماً وَ یا طالِبانِ، اِجْلِبا الْأَشْیاءَ الضَّروریَّةَ»، فعل‌های امر به ترتیب برای چه مخاطبانی آمده‌اند؟`,
+        options: [
+          `نخست جمع مؤنث مخاطب («اُطْبُخْنَ») و دوم مثنای مذکر مخاطب («اِجْلِبا»)`,
+          `نخست جمع مذکر مخاطب و دوم مفرد مؤنث مخاطب`,
+          `نخست مثنای مؤنث مخاطب و دوم جمع مذکر مخاطب`,
+          `هر دو فعل مضارع هستند و فعل امر وجود ندارد`
+        ],
+        correct: 0,
+        explanation: `«اُطْبُخْنَ» به دلیل «نَ» در پایان و خطاب به «یا طالِباتُ» جمع مؤنث مخاطب است؛ «اِجْلِبا» به دلیل «ا» در پایان و خطاب به «یا طالِبانِ» مثنای مذکر مخاطب است.`
+      },
+      {
+        id: `c4`, stage: `capstone`, type: `tf`, difficulty: `hard`, domain: `تحلیل جامع و تشریحی`,
+        prompt: `جملۀ «یا أَخَواتی، اِعْلَمْ أَنَّ النَّصْرَ مَعَ الصَّبْرِ» از نظر تطابق منادا و فعل امر کاملاً صحیح نوشته شده است.`,
+        correct: false,
+        explanation: `نادرست! «یا أَخَواتی» (ای خواهرانم) جمع مؤنث است، در حالی که فعل «اِعْلَمْ» برای مفرد مذکر به کار می‌رود! شکل صحیح برای جمع مؤنث «اِعْلَمْنَ» است.`
+      },
+      {
+        id: `c5`, stage: `capstone`, type: `descriptive`, difficulty: `hard`, domain: `تحلیل جامع و تشریحی`,
+        prompt: `چالش نهایی کاپیتان (تشریحی): تصور کنید در یک پژوهش گروهی با دوستانتان با مانعی روبه‌رو شده‌اید. با الهام از درس چهارم، یک جملۀ امر عربی خطاب به گروه خود (با یکی از وزن‌های اِفْعَلوا / اِفْعَلْنَ / اِفْعَلا) بسازید و توضیح دهید چرا این صیغه را انتخاب کرده‌اید.`,
+        keywords: [`افعلوا`, `افعلن`, `افعلا`, `اصبروا`, `اصبرن`, `اصبرا`, `اعملوا`, `اعملن`, `ابحثوا`, `ابحثا`, `اسمعوا`, `جمع`, `مثنی`, `مذکر`, `مؤنث`, `امر`, `یا`],
+        modelAnswer: `مثال نمونه: «یا أَصْدِقائی، اِصْبِروا وَ ابْحَثوا عَنِ الْحَلِّ» (ای دوستانم، شکیبا باشید و به دنبال راه‌حل بگردید). چون مخاطبان من جمع مذکر هستند، از وزن «اِفْعَلوا» استفاده کردم و «تَـ» و «نَ» را از مضارع حذف نمودم.`,
+        explanation: `آفرین! ساخت یک جملۀ امر واقعی با رعایت تطابق منادا (پسران/دختران/دو نفر) و وزن صحیح فعل امر، نشانۀ تسلط کامل شما بر درس چهارم است.`
+      }
+    ];
+
+    const BENCHMARK_STUDENTS = [
+      { name: `فاطمه زهرا امینی`, cls: `تراز نمونه کلاسی`, score: 345, accuracy: 96, badgesCount: 6, isSample: true },
+      { name: `امیرحسین کریمی`, cls: `تراز نمونه کلاسی`, score: 290, accuracy: 89, badgesCount: 5, isSample: true },
+      { name: `سارا حسینی`, cls: `تراز نمونه کلاسی`, score: 235, accuracy: 82, badgesCount: 4, isSample: true }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & SHIM PERSISTENCE
+    // =========================================================================
+    let appState = {
+      studentName: ``,
+      studentClass: ``,
+      difficulty: `all`,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      completedStages: [],
+      earnedBadges: [],
+      history: [],
+      savedPlayers: []
+    };
+
+    let currentView = `dashboard`;
+    let currentGuideTab = `vocab`;
+    let activeSession = null;
+    let timerInterval = null;
+    let timerPaused = false;
+    let questionStartEpoch = 0;
+
+    async function saveAppState() {
+      // Sync current player into savedPlayers table
+      if (appState.studentName) {
+        const total = appState.history.length;
+        const correctCount = appState.history.filter(function (h) { return h.isCorrect; }).length;
+        const acc = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+        const idx = appState.savedPlayers.findIndex(function (p) { return p.name === appState.studentName; });
+        const record = {
+          name: appState.studentName,
+          cls: appState.studentClass || `پایه نهم`,
+          score: appState.score,
+          accuracy: acc,
+          badgesCount: appState.earnedBadges.length,
+          isSample: false
+        };
+        if (idx >= 0) {
+          appState.savedPlayers[idx] = record;
+        } else {
+          appState.savedPlayers.push(record);
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback if host rejects
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === 'object') {
+            appState = Object.assign({}, appState, loaded);
+            if (!Array.isArray(appState.completedStages)) appState.completedStages = [];
+            if (!Array.isArray(appState.earnedBadges)) appState.earnedBadges = [];
+            if (!Array.isArray(appState.history)) appState.history = [];
+            if (!Array.isArray(appState.savedPlayers)) appState.savedPlayers = [];
+          }
+        } catch (e) {
+          // Start fresh
+        }
+      }
+
+      renderAll();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // 4. REGISTRATION & NAVIGATION
+    // =========================================================================
+    function handleStudentLogin(event) {
+      if (event) event.preventDefault();
+      const nameInput = document.getElementById('student-fullname-input');
+      const classInput = document.getElementById('student-class-input');
+      const msgEl = document.getElementById('login-message');
+      if (!nameInput || !msgEl) return;
+
+      const rawName = nameInput.value.trim().replace(/\s+/g, ' ');
+      const words = rawName.split(' ').filter(function (w) { return w.length >= 2; });
+
+      if (rawName.length < 5 || words.length < 2) {
+        msgEl.className = 'inline-msg error visible';
+        msgEl.textContent = 'لطفاً نام و نام خانوادگی کامل خود را (حداقل دو کلمه، مانند «زهرا محمدی») وارد کنید.';
+        nameInput.focus();
+        return;
+      }
+
+      msgEl.className = 'inline-msg';
+      msgEl.textContent = '';
+
+      const isNewUser = appState.studentName && appState.studentName !== rawName;
+      if (isNewUser) {
+        appState.score = 0;
+        appState.streak = 0;
+        appState.bestStreak = 0;
+        appState.completedStages = [];
+        appState.earnedBadges = [];
+        appState.history = [];
+      }
+
+      appState.studentName = rawName;
+      appState.studentClass = classInput ? classInput.value.trim() : ``;
+      saveAppState();
+      renderAll();
+      switchView('dashboard');
+    }
+
+    function openSwitchStudent() {
+      stopQuestionTimer();
+      const gate = document.getElementById('registration-gate');
+      const shell = document.getElementById('app-shell');
+      const nameInput = document.getElementById('student-fullname-input');
+      if (gate) gate.classList.remove('hidden');
+      if (shell) shell.classList.add('hidden');
+      if (nameInput) {
+        nameInput.value = appState.studentName || '';
+        nameInput.focus();
+      }
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      if (viewName !== 'arena') {
+        stopQuestionTimer();
+      }
+      const views = ['dashboard', 'arena', 'guide', 'report', 'badges'];
+      views.forEach(function (v) {
+        const panel = document.getElementById('view-' + v);
+        const navBtn = document.getElementById('nav-' + v);
+        if (panel) {
+          if (v === viewName) panel.classList.remove('hidden');
+          else panel.classList.add('hidden');
+        }
+        if (navBtn) {
+          if (v === viewName) navBtn.classList.add('active');
+          else navBtn.classList.remove('active');
+        }
+      });
+
+      if (viewName === 'arena') renderArenaState();
+      if (viewName === 'guide') renderStudyGuide();
+      if (viewName === 'report') renderReportCard();
+      if (viewName === 'badges') renderBadgesAndLeaderboard();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function setDifficulty(level) {
+      appState.difficulty = level;
+      ['all', 'easy', 'medium', 'hard'].forEach(function (d) {
+        const btn = document.getElementById('diff-' + d);
+        if (btn) {
+          if (d === level) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+      });
+      renderStagesGrid();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 5. DASHBOARD & KPI RENDERING
+    // =========================================================================
+    function getRankTitle(score) {
+      if (score >= 300) return `ناخدای اعظم سَفینَةُ الطُّلّابِ`;
+      if (score >= 200) return `کاپیتانِ کارآزموده`;
+      if (score >= 100) return `دریانورد پژوهشگر`;
+      if (score >= 40) return `ملوانِ کوشا`;
+      return `ملوان تازه‌کار`;
+    }
+
+    function renderAll() {
+      const gate = document.getElementById('registration-gate');
+      const shell = document.getElementById('app-shell');
+      if (!appState.studentName) {
+        if (gate) gate.classList.remove('hidden');
+        if (shell) shell.classList.add('hidden');
+        return;
+      }
+      if (gate) gate.classList.add('hidden');
+      if (shell) shell.classList.remove('hidden');
+
+      const headerName = document.getElementById('header-student-name');
+      if (headerName) headerName.textContent = appState.studentName;
+
+      // Update difficulty toggle
+      ['all', 'easy', 'medium', 'hard'].forEach(function (d) {
+        const btn = document.getElementById('diff-' + d);
+        if (btn) {
+          if (d === appState.difficulty) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+      });
+
+      renderKPIs();
+      renderStagesGrid();
+      renderStudyGuide();
+      renderReportCard();
+      renderBadgesAndLeaderboard();
+    }
+
+    function renderKPIs() {
+      const total = appState.history.length;
+      const correct = appState.history.filter(function (h) { return h.isCorrect; }).length;
+      const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const completedCount = appState.completedStages.length;
+
+      const elScore = document.getElementById('kpi-score');
+      const elRank = document.getElementById('kpi-rank-title');
+      const elStages = document.getElementById('kpi-stages');
+      const elStagesBar = document.getElementById('kpi-stages-bar');
+      const elAcc = document.getElementById('kpi-accuracy');
+      const elStreak = document.getElementById('kpi-streak');
+      const elBadges = document.getElementById('kpi-badges');
+      const elAnswered = document.getElementById('kpi-answered');
+
+      if (elScore) elScore.textContent = faNum(appState.score);
+      if (elRank) elRank.textContent = `مقام: ${getRankTitle(appState.score)}`;
+      if (elStages) elStages.textContent = `${faNum(completedCount)} از ۵`;
+      if (elStagesBar) elStagesBar.style.width = `${Math.round((completedCount / 5) * 100)}%`;
+      if (elAcc) elAcc.textContent = `${faNum(acc)}٪`;
+      if (elStreak) elStreak.textContent = `بیشترین زنجیره درست: ${faNum(appState.bestStreak)}`;
+      if (elBadges) elBadges.textContent = `${faNum(appState.earnedBadges.length)} از ۶`;
+      if (elAnswered) elAnswered.textContent = `${faNum(total)} سؤال پاسخ داده شده`;
+    }
+
+    function renderStagesGrid() {
+      const grid = document.getElementById('stages-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      STAGES.forEach(function (st) {
+        const isDone = appState.completedStages.indexOf(st.id) >= 0;
+        const stageQs = getQuestionsForStage(st.id, appState.difficulty);
+        const card = document.createElement('article');
+        card.className = 'stage-card';
+
+        card.innerHTML = `
+          <div class="stage-header">
+            <span class="badge">مرحله ${faNum(st.num)}</span>
+            <span class="chip ${isDone ? 'done' : 'grape'}">${isDone ? 'تکمیل‌شده ✓' : 'آمادۀ شروع'}</span>
+          </div>
+          <h3 class="stage-title">${st.title}</h3>
+          <p class="stage-desc">${st.desc}</p>
+          <div class="stage-meta">
+            <span class="chip pink">${faNum(stageQs.length)} چالش تعاملی</span>
+            <span class="chip">نشان: ${st.sticker}</span>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="startStage('${st.id}')">
+            <i data-lucide="play" aria-hidden="true"></i>
+            ${isDone ? 'مرور و بازی دوباره' : 'آغاز این مرحله'}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 6. GAME ARENA ENGINE (TIMER + 6 QUESTION TYPES + SMART FEEDBACK)
+    // =========================================================================
+    function getQuestionsForStage(stageId, diff) {
+      const all = QUESTIONS.filter(function (q) { return q.stage === stageId; });
+      if (diff === 'all') return all;
+      const filtered = all.filter(function (q) { return q.difficulty === diff; });
+      return filtered.length > 0 ? filtered : all;
+    }
+
+    function startStage(stageId) {
+      const qs = getQuestionsForStage(stageId, appState.difficulty);
+      if (qs.length === 0) return;
+
+      activeSession = {
+        stageId: stageId,
+        questions: qs,
+        index: 0,
+        stageScore: 0,
+        stageCorrect: 0,
+        answeredCurrent: false,
+        matchState: null,
+        puzzleState: null
+      };
+
+      switchView('arena');
+      renderCurrentQuestion();
+    }
+
+    function replayCurrentStage() {
+      if (!activeSession) return;
+      startStage(activeSession.stageId);
+    }
+
+    function renderArenaState() {
+      const emptyEl = document.getElementById('arena-empty');
+      const activeEl = document.getElementById('arena-active');
+      const completeEl = document.getElementById('arena-complete');
+      if (!emptyEl || !activeEl || !completeEl) return;
+
+      if (!activeSession) {
+        emptyEl.classList.remove('hidden');
+        activeEl.classList.add('hidden');
+        completeEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      if (activeSession.index >= activeSession.questions.length) {
+        activeEl.classList.add('hidden');
+        completeEl.classList.remove('hidden');
+      } else {
+        activeEl.classList.remove('hidden');
+        completeEl.classList.add('hidden');
+      }
+    }
+
+    function typeLabelFa(type) {
+      const map = {
+        mcq: `چهارگزینه‌ای`,
+        tf: `درست و نادرست`,
+        match: `جورکردنی کارت‌ها`,
+        puzzle: `معمایی / پازل`,
+        conceptual: `مفهومی و تحلیلی`,
+        descriptive: `تشریحی هوشمند`
+      };
+      return map[type] || type;
+    }
+
+    function diffLabelFa(diff) {
+      if (diff === 'easy') return `آسان (۱۰ امتیاز پایه · ضریب ۱×)`;
+      if (diff === 'medium') return `متوسط (۱۵ امتیاز پایه · ضریب ۱.۵×)`;
+      return `دشوار (۲۰ امتیاز پایه · ضریب ۲×)`;
+    }
+
+    function startQuestionTimer(diff) {
+      stopQuestionTimer();
+      timerPaused = false;
+      const pauseBtn = document.getElementById('btn-pause-timer');
+      if (pauseBtn) pauseBtn.textContent = 'توقف زمان';
+
+      const bonusSeconds = diff === 'easy' ? 45 : (diff === 'medium' ? 35 : 30);
+      activeSession.remainingSeconds = bonusSeconds;
+      activeSession.elapsedSeconds = 0;
+      questionStartEpoch = Date.now();
+      updateTimerDisplay();
+
+      timerInterval = setInterval(function () {
+        if (!activeSession || activeSession.answeredCurrent || timerPaused) return;
+        activeSession.elapsedSeconds += 1;
+        if (activeSession.remainingSeconds > 0) {
+          activeSession.remainingSeconds -= 1;
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopQuestionTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function toggleTimerPause() {
+      timerPaused = !timerPaused;
+      const btn = document.getElementById('btn-pause-timer');
+      if (btn) btn.textContent = timerPaused ? 'ادامه زمان' : 'توقف زمان';
+    }
+
+    function updateTimerDisplay() {
+      const pill = document.getElementById('arena-timer-pill');
+      const txt = document.getElementById('arena-timer-text');
+      if (!pill || !txt || !activeSession) return;
+
+      if (activeSession.remainingSeconds > 0) {
+        txt.textContent = `${faNum(activeSession.remainingSeconds)} ثانیه (پاداش سرعت)`;
+        if (activeSession.remainingSeconds <= 10) pill.classList.add('urgent');
+        else pill.classList.remove('urgent');
+      } else {
+        txt.textContent = `زمان آزاد — با آرامش پاسخ دهید`;
+        pill.classList.remove('urgent');
+      }
+    }
+
+    function renderCurrentQuestion() {
+      renderArenaState();
+      if (!activeSession || activeSession.index >= activeSession.questions.length) return;
+
+      const q = activeSession.questions[activeSession.index];
+      const st = STAGES.find(function (s) { return s.id === activeSession.stageId; });
+      activeSession.answeredCurrent = false;
+
+      const elStageBadge = document.getElementById('arena-stage-badge');
+      const elTypeBadge = document.getElementById('arena-type-badge');
+      const elDiffBadge = document.getElementById('arena-diff-badge');
+      const elCounter = document.getElementById('arena-q-counter');
+      const elProgress = document.getElementById('arena-progress-bar');
+      const fbPanel = document.getElementById('feedback-panel');
+      const wisdomSlot = document.getElementById('q-wisdom-slot');
+      const wisdomAr = document.getElementById('q-wisdom-ar');
+      const wisdomFa = document.getElementById('q-wisdom-fa');
+      const promptHeading = document.getElementById('q-prompt-heading');
+      const riddleSlot = document.getElementById('q-riddle-slot');
+      const riddleClue = document.getElementById('q-riddle-clue');
+
+      const modeMcq = document.getElementById('qmode-mcq');
+      const modeTf = document.getElementById('qmode-tf');
+      const modeMatch = document.getElementById('qmode-match');
+      const modePuzzle = document.getElementById('qmode-puzzle');
+      const modeDesc = document.getElementById('qmode-descriptive');
+
+      if (elStageBadge && st) elStageBadge.textContent = `مرحله ${faNum(st.num)}: ${st.title}`;
+      if (elTypeBadge) elTypeBadge.textContent = typeLabelFa(q.type);
+      if (elDiffBadge) elDiffBadge.textContent = `سطح: ${diffLabelFa(q.difficulty)}`;
+      if (elCounter) elCounter.textContent = `سؤال ${faNum(activeSession.index + 1)} از ${faNum(activeSession.questions.length)}`;
+      if (elProgress) elProgress.style.width = `${Math.round((activeSession.index / activeSession.questions.length) * 100)}%`;
+      if (fbPanel) fbPanel.className = 'feedback-panel';
+
+      // Hide all modes first
+      [modeMcq, modeTf, modeMatch, modePuzzle, modeDesc, wisdomSlot, riddleSlot].forEach(function (el) {
+        if (el) el.classList.add('hidden');
+      });
+
+      // Special Wisdom Box FIRST if this question belongs to Wisdom/Hadith/Quran
+      if (q.wisdom && wisdomSlot && wisdomAr && wisdomFa) {
+        wisdomAr.textContent = q.wisdom.ar;
+        wisdomFa.textContent = q.wisdom.fa;
+        wisdomSlot.classList.remove('hidden');
+      }
+
+      if (promptHeading) promptHeading.textContent = q.prompt;
+
+      if (q.type === 'mcq' || q.type === 'conceptual') {
+        if (modeMcq) {
+          const letters = [`الف`, `ب`, `ج`, `د`];
+          modeMcq.innerHTML = q.options.map(function (opt, idx) {
+            return `
+              <button type="button" class="option-btn" id="opt-btn-${idx}" onclick="submitMcqAnswer(${idx})">
+                <span class="option-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('');
+          modeMcq.classList.remove('hidden');
+        }
+      } else if (q.type === 'tf') {
+        const btnTrue = document.getElementById('tf-btn-true');
+        const btnFalse = document.getElementById('tf-btn-false');
+        if (btnTrue) { btnTrue.disabled = false; btnTrue.className = 'option-btn'; }
+        if (btnFalse) { btnFalse.disabled = false; btnFalse.className = 'option-btn'; }
+        if (modeTf) modeTf.classList.remove('hidden');
+      } else if (q.type === 'match') {
+        const leftItems = shuffleArray(q.pairs.map(function (p, i) { return { idx: i, text: p.left }; }));
+        const rightItems = shuffleArray(q.pairs.map(function (p, i) { return { idx: i, text: p.right }; }));
+        activeSession.matchState = {
+          leftItems: leftItems,
+          rightItems: rightItems,
+          selectedLeft: null,
+          selectedRight: null,
+          matchedIds: [],
+          mistakes: 0
+        };
+        if (modeMatch) modeMatch.classList.remove('hidden');
+        renderMatchColumns();
+      } else if (q.type === 'puzzle' && q.puzzleMode === 'riddle') {
+        if (riddleSlot && riddleClue) {
+          riddleClue.textContent = q.riddleClue;
+          riddleSlot.classList.remove('hidden');
+        }
+        if (modeMcq) {
+          modeMcq.innerHTML = q.options.map(function (opt, idx) {
+            return `
+              <button type="button" class="option-btn" id="opt-btn-${idx}" onclick="submitMcqAnswer(${idx})">
+                <span class="option-letter">${faNum(idx + 1)}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('');
+          modeMcq.classList.remove('hidden');
+        }
+      } else if (q.type === 'puzzle' && q.puzzleMode === 'order') {
+        const scrambled = shuffleArray(q.items.map(function (txt, idx) { return { id: idx, text: txt }; }));
+        activeSession.puzzleState = {
+          bank: scrambled,
+          tray: []
+        };
+        const trayEl = document.getElementById('puzzle-tray');
+        const checkBtn = document.getElementById('btn-check-puzzle');
+        if (trayEl) trayEl.style.borderColor = 'var(--outline)';
+        if (checkBtn) checkBtn.disabled = false;
+        if (modePuzzle) modePuzzle.classList.remove('hidden');
+        renderPuzzleTiles();
+      } else if (q.type === 'descriptive') {
+        const inputEl = document.getElementById('descriptive-answer-input');
+        const warnEl = document.getElementById('desc-inline-warn');
+        const submitBtn = document.getElementById('btn-submit-desc');
+        if (inputEl) { inputEl.value = ''; inputEl.disabled = false; }
+        if (warnEl) { warnEl.className = 'inline-msg error'; warnEl.textContent = ''; }
+        if (submitBtn) submitBtn.disabled = false;
+        if (modeDesc) modeDesc.classList.remove('hidden');
+      }
+
+      startQuestionTimer(q.difficulty);
+    }
+
+    // --- MCQ / Conceptual / Riddle Handler ---
+    function submitMcqAnswer(selectedIdx) {
+      if (!activeSession || activeSession.answeredCurrent) return;
+      const q = activeSession.questions[activeSession.index];
+      const isCorrect = selectedIdx === q.correct;
+
+      q.options.forEach(function (_, idx) {
+        const btn = document.getElementById('opt-btn-' + idx);
+        if (!btn) return;
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add('correct');
+        else if (idx === selectedIdx && !isCorrect) btn.classList.add('wrong');
+      });
+
+      finalizeQuestionResult(isCorrect, q.options[selectedIdx], q.options[q.correct]);
+    }
+
+    // --- True / False Handler ---
+    function submitTfAnswer(choice) {
+      if (!activeSession || activeSession.answeredCurrent) return;
+      const q = activeSession.questions[activeSession.index];
+      const isCorrect = choice === q.correct;
+
+      const btnTrue = document.getElementById('tf-btn-true');
+      const btnFalse = document.getElementById('tf-btn-false');
+      if (btnTrue) btnTrue.disabled = true;
+      if (btnFalse) btnFalse.disabled = true;
+
+      if (q.correct === true && btnTrue) btnTrue.classList.add('correct');
+      if (q.correct === false && btnFalse) btnFalse.classList.add('correct');
+      if (!isCorrect) {
+        if (choice === true && btnTrue) btnTrue.classList.add('wrong');
+        if (choice === false && btnFalse) btnFalse.classList.add('wrong');
+      }
+
+      finalizeQuestionResult(isCorrect, choice ? `درست` : `نادرست`, q.correct ? `درست` : `نادرست`);
+    }
+
+    // --- Matching Cards Handlers ---
+    function renderMatchColumns() {
+      const st = activeSession && activeSession.matchState;
+      const colL = document.getElementById('match-col-left');
+      const colR = document.getElementById('match-col-right');
+      if (!st || !colL || !colR) return;
+
+      colL.innerHTML = st.leftItems.map(function (item) {
+        const isMatched = st.matchedIds.indexOf(item.idx) >= 0;
+        const isSelected = st.selectedLeft === item.idx;
+        return `<button type="button" class="match-card ${isMatched ? 'matched' : (isSelected ? 'selected' : '')}" ${isMatched ? 'disabled' : ''} onclick="pickMatchCard('left', ${item.idx})">${item.text}</button>`;
+      }).join('');
+
+      colR.innerHTML = st.rightItems.map(function (item) {
+        const isMatched = st.matchedIds.indexOf(item.idx) >= 0;
+        const isSelected = st.selectedRight === item.idx;
+        return `<button type="button" class="match-card ${isMatched ? 'matched' : (isSelected ? 'selected' : '')}" ${isMatched ? 'disabled' : ''} onclick="pickMatchCard('right', ${item.idx})">${item.text}</button>`;
+      }).join('');
+    }
+
+    function pickMatchCard(side, id) {
+      if (!activeSession || activeSession.answeredCurrent || !activeSession.matchState) return;
+      const st = activeSession.matchState;
+      if (st.matchedIds.indexOf(id) >= 0) return;
+
+      if (side === 'left') {
+        st.selectedLeft = st.selectedLeft === id ? null : id;
+      } else {
+        st.selectedRight = st.selectedRight === id ? null : id;
+      }
+      renderMatchColumns();
+
+      if (st.selectedLeft !== null && st.selectedRight !== null) {
+        if (st.selectedLeft === st.selectedRight) {
+          st.matchedIds.push(st.selectedLeft);
+          st.selectedLeft = null;
+          st.selectedRight = null;
+          renderMatchColumns();
+
+          if (st.matchedIds.length === activeSession.questions[activeSession.index].pairs.length) {
+            const cleanRun = st.mistakes <= 1;
+            finalizeQuestionResult(cleanRun, `تطبیق همۀ ${faNum(st.matchedIds.length)} کارت (خطا: ${faNum(st.mistakes)})`, `تطبیق کامل کارت‌ها`);
+          }
+        } else {
+          st.mistakes += 1;
+          const wrongL = st.selectedLeft;
+          const wrongR = st.selectedRight;
+          st.selectedLeft = null;
+          st.selectedRight = null;
+          setTimeout(function () {
+            renderMatchColumns();
+          }, 350);
+          // Brief visual cue via DOM
+          const colL = document.getElementById('match-col-left');
+          const colR = document.getElementById('match-col-right');
+          if (colL) {
+            const bL = colL.querySelectorAll('.match-card')[st.leftItems.findIndex(function (x) { return x.idx === wrongL; })];
+            if (bL) bL.classList.add('shake');
+          }
+          if (colR) {
+            const bR = colR.querySelectorAll('.match-card')[st.rightItems.findIndex(function (x) { return x.idx === wrongR; })];
+            if (bR) bR.classList.add('shake');
+          }
+        }
+      }
+    }
+
+    // --- Order Puzzle Handlers ---
+    function renderPuzzleTiles() {
+      const st = activeSession && activeSession.puzzleState;
+      const trayEl = document.getElementById('puzzle-tray');
+      const bankEl = document.getElementById('puzzle-bank');
+      if (!st || !trayEl || !bankEl) return;
+
+      if (st.tray.length === 0) {
+        trayEl.innerHTML = `<span style="color: var(--on-surface-variant); font-size: var(--label-size);">کارت‌ها به ترتیب اینجا قرار می‌گیرند...</span>`;
+      } else {
+        trayEl.innerHTML = st.tray.map(function (tile, pos) {
+          return `<button type="button" class="puzzle-tile in-tray" onclick="movePuzzleTile('tray', ${pos})">${tile.text}</button>`;
+        }).join('');
+      }
+
+      bankEl.innerHTML = st.bank.map(function (tile, pos) {
+        return `<button type="button" class="puzzle-tile" onclick="movePuzzleTile('bank', ${pos})">${tile.text}</button>`;
+      }).join('');
+    }
+
+    function movePuzzleTile(from, pos) {
+      if (!activeSession || activeSession.answeredCurrent || !activeSession.puzzleState) return;
+      const st = activeSession.puzzleState;
+      if (from === 'bank') {
+        const item = st.bank.splice(pos, 1)[0];
+        if (item) st.tray.push(item);
+      } else {
+        const item = st.tray.splice(pos, 1)[0];
+        if (item) st.bank.push(item);
+      }
+      renderPuzzleTiles();
+    }
+
+    function resetOrderPuzzle() {
+      if (!activeSession || activeSession.answeredCurrent || !activeSession.puzzleState) return;
+      const q = activeSession.questions[activeSession.index];
+      activeSession.puzzleState = {
+        bank: shuffleArray(q.items.map(function (txt, idx) { return { id: idx, text: txt }; })),
+        tray: []
+      };
+      renderPuzzleTiles();
+    }
+
+    function submitOrderPuzzle() {
+      if (!activeSession || activeSession.answeredCurrent || !activeSession.puzzleState) return;
+      const q = activeSession.questions[activeSession.index];
+      const st = activeSession.puzzleState;
+      if (st.tray.length < q.items.length) {
+        // Put remaining automatically? Better: prompt inline or require all tiles
+        const trayEl = document.getElementById('puzzle-tray');
+        if (trayEl) trayEl.style.borderColor = 'var(--error)';
+        return;
+      }
+      const isCorrect = st.tray.every(function (tile, idx) { return tile.id === idx; });
+      const checkBtn = document.getElementById('btn-check-puzzle');
+      if (checkBtn) checkBtn.disabled = true;
+
+      const userOrder = st.tray.map(function (t) { return t.text; }).join(' ');
+      const correctOrder = q.items.join(' ');
+      finalizeQuestionResult(isCorrect, userOrder, correctOrder);
+    }
+
+    // --- Descriptive Rubric Handler ---
+    function submitDescriptiveAnswer() {
+      if (!activeSession || activeSession.answeredCurrent) return;
+      const q = activeSession.questions[activeSession.index];
+      const inputEl = document.getElementById('descriptive-answer-input');
+      const warnEl = document.getElementById('desc-inline-warn');
+      if (!inputEl) return;
+
+      const raw = inputEl.value.trim();
+      if (raw.length < 10) {
+        if (warnEl) {
+          warnEl.className = 'inline-msg error visible';
+          warnEl.textContent = 'لطفاً توضیح کامل‌تری (حداقل ۱۰ حرف) بنویسید تا ارزیابی هوشمند انجام شود.';
+        }
+        inputEl.focus();
+        return;
+      }
+      if (warnEl) warnEl.className = 'inline-msg';
+
+      const norm = normalizeText(raw);
+      let hits = 0;
+      q.keywords.forEach(function (kw) {
+        if (norm.indexOf(normalizeText(kw)) >= 0) hits += 1;
+      });
+
+      const isGood = hits >= 2 || raw.length >= 35;
+      inputEl.disabled = true;
+      const btn = document.getElementById('btn-submit-desc');
+      if (btn) btn.disabled = true;
+
+      finalizeQuestionResult(isGood, raw, q.modelAnswer, hits);
+    }
+
+    // --- Smart Scoring & Feedback Finalizer ---
+    function finalizeQuestionResult(isCorrect, userAnsText, correctAnsText, rubricHits) {
+      stopQuestionTimer();
+      activeSession.answeredCurrent = true;
+      const q = activeSession.questions[activeSession.index];
+      const elapsed = Math.max(1, Math.round((Date.now() - questionStartEpoch) / 1000));
+
+      let pointsEarned = 0;
+      if (isCorrect) {
+        const base = q.difficulty === 'easy' ? 10 : (q.difficulty === 'medium' ? 15 : 20);
+        const speedBonus = activeSession.remainingSeconds >= 15 ? 5 : 0;
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        const streakBonus = appState.streak >= 3 ? 5 : 0;
+        pointsEarned = base + speedBonus + streakBonus;
+        activeSession.stageCorrect += 1;
+      } else {
+        appState.streak = 0;
+        if (q.type === 'descriptive') pointsEarned = 5; // Effort point for written attempts
+      }
+
+      appState.score += pointsEarned;
+      activeSession.stageScore += pointsEarned;
+
+      appState.history.push({
+        qId: q.id,
+        stage: q.stage,
+        domain: q.domain,
+        type: q.type,
+        difficulty: q.difficulty,
+        prompt: q.prompt,
+        userAnswer: userAnsText,
+        correctAnswer: correctAnsText,
+        isCorrect: isCorrect,
+        points: pointsEarned,
+        timeSec: elapsed,
+        explanation: q.explanation
+      });
+
+      // Check Streak Badge
+      if (appState.bestStreak >= 3 && appState.earnedBadges.indexOf('badge_speed') < 0) {
+        appState.earnedBadges.push('badge_speed');
+      }
+
+      saveAppState();
+      renderKPIs();
+
+      // Show Instant Smart Feedback
+      const fbPanel = document.getElementById('feedback-panel');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbExplain = document.getElementById('feedback-explain');
+      const nextBtn = document.getElementById('btn-next-question');
+
+      if (fbPanel && fbTitle && fbExplain) {
+        fbPanel.className = `feedback-panel visible ${isCorrect ? 'good' : 'try'}`;
+        if (isCorrect) {
+          fbTitle.textContent = `آفرین! پاسخ درست (+${faNum(pointsEarned)} امتیاز هوشمند)`;
+        } else {
+          fbTitle.textContent = `نیاز به مرور دارد — پاسخ تشریحی را بخوانید`;
+        }
+
+        let extraModel = '';
+        if (q.type === 'descriptive') {
+          extraModel = `<br><strong>پاسخ نمونۀ تشریحی:</strong> ${q.modelAnswer}`;
+        } else if (!isCorrect) {
+          extraModel = `<br><strong>پاسخ صحیح:</strong> ${correctAnsText}`;
+        }
+
+        fbExplain.innerHTML = `<strong>پاسخ تشریحی جامع:</strong> ${q.explanation}${extraModel}`;
+      }
+
+      if (nextBtn) {
+        nextBtn.textContent = activeSession.index + 1 >= activeSession.questions.length
+          ? `مشاهده نتیجۀ مرحله`
+          : `ادامه به سؤال بعدی`;
+      }
+    }
+
+    function nextQuestion() {
+      if (!activeSession) return;
+      activeSession.index += 1;
+      if (activeSession.index >= activeSession.questions.length) {
+        completeStage();
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    function completeStage() {
+      stopQuestionTimer();
+      const stageId = activeSession.stageId;
+      const newBadges = [];
+
+      if (appState.completedStages.indexOf(stageId) < 0) {
+        appState.completedStages.push(stageId);
+      }
+
+      const stageBadgeMap = {
+        vocab: `badge_vocab`,
+        story: `badge_story`,
+        grammar: `badge_grammar`,
+        wisdom: `badge_wisdom`
+      };
+      const targetBadge = stageBadgeMap[stageId];
+      if (targetBadge && appState.earnedBadges.indexOf(targetBadge) < 0) {
+        appState.earnedBadges.push(targetBadge);
+        newBadges.push(targetBadge);
+      }
+
+      if ((appState.completedStages.length >= 5 || appState.score >= 250) && appState.earnedBadges.indexOf('badge_star') < 0) {
+        appState.earnedBadges.push('badge_star');
+        newBadges.push('badge_star');
+      }
+
+      saveAppState();
+      renderKPIs();
+      renderStagesGrid();
+      renderArenaState();
+
+      const st = STAGES.find(function (s) { return s.id === stageId; });
+      const headEl = document.getElementById('complete-heading');
+      const sumEl = document.getElementById('complete-summary');
+      const badgeWrap = document.getElementById('complete-new-badges');
+
+      if (headEl && st) headEl.textContent = `مرحله «${st.title}» با موفقیت به پایان رسید!`;
+      if (sumEl) {
+        sumEl.textContent = `شما در این مرحله به ${faNum(activeSession.stageCorrect)} سؤال از ${faNum(activeSession.questions.length)} سؤال پاسخ درست دادید و ${faNum(activeSession.stageScore)} امتیاز هوشمند کسب کردید.`;
+      }
+      if (badgeWrap) {
+        if (newBadges.length > 0) {
+          badgeWrap.innerHTML = newBadges.map(function (bid) {
+            const b = BADGES_DEF.find(function (x) { return x.id === bid; });
+            return b ? `<span class="badge badge-producer">نشان افتخار جدید: ${b.title}</span>` : '';
+          }).join('');
+        } else {
+          badgeWrap.innerHTML = `<span class="chip done">نشان این مرحله در کلکسیون شما ثبت شده است.</span>`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. INTERACTIVE STUDY GUIDE
+    // =========================================================================
+    function switchGuideTab(tab) {
+      currentGuideTab = tab;
+      ['vocab', 'story', 'grammar', 'wisdom'].forEach(function (t) {
+        const btn = document.getElementById('gtab-' + t);
+        const panel = document.getElementById('gpanel-' + t);
+        if (btn) {
+          if (t === tab) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+        if (panel) {
+          if (t === tab) panel.classList.remove('hidden');
+          else panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderStudyGuide() {
+      renderVocabGuide();
+      renderStoryGuide();
+      renderGrammarGuide();
+      renderWisdomGuide();
+    }
+
+    function renderVocabGuide() {
+      const grid = document.getElementById('vocab-guide-grid');
+      const searchEl = document.getElementById('vocab-search-input');
+      const filterEl = document.getElementById('vocab-filter-select');
+      if (!grid) return;
+
+      const q = normalizeText(searchEl ? searchEl.value : '');
+      const kind = filterEl ? filterEl.value : 'all';
+
+      const filtered = VOCAB_LIST.filter(function (v) {
+        const matchKind = kind === 'all' || v.kind === kind;
+        const matchText = !q || normalizeText(v.ar).indexOf(q) >= 0 || normalizeText(v.fa).indexOf(q) >= 0 || normalizeText(v.note).indexOf(q) >= 0;
+        return matchKind && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--on-surface-variant);">واژه‌ای با این عبارت پیدا نشد. جستجو را پاک کنید.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (v) {
+        return `
+          <div class="vocab-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="vocab-ar">${v.ar}</span>
+              <span class="chip">${faNum(v.id)}</span>
+            </div>
+            <div class="vocab-fa">${v.fa}</div>
+            <div class="vocab-note">${v.note}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStoryGuide() {
+      const el = document.getElementById('gpanel-story');
+      if (!el) return;
+      el.innerHTML = STORY_SEGMENTS.map(function (seg, idx) {
+        return `
+          <div class="wisdom-box">
+            <span class="badge badge-grape" style="align-self: flex-start;">بخش ${faNum(idx + 1)} داستان</span>
+            <p class="wisdom-arabic">${seg.ar}</p>
+            <p class="wisdom-persian">${seg.fa}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGrammarGuide() {
+      const el = document.getElementById('gpanel-grammar');
+      if (!el) return;
+      el.innerHTML = `
+        <div class="wisdom-box">
+          <h3 style="margin:0; color: var(--primary);">فعل امر و مقایسه با فعل مضارع (مثنی و جمع مخاطب)</h3>
+          <p style="margin:0;">فعل امر درخواست از دیگران برای انجام کاری است. از صیغه‌های مخاطب فعل مضارع ساخته می‌شود: حرف «تَـ» از آغاز برداشته شده و همزۀ امر اضافه می‌شود.</p>
+          <p style="margin:0; font-weight: 700;">قاعدۀ حرکت همزۀ امر: اگر حرف دوم ریشه (عین‌الفعل) در مضارع ضمه‌دار (ـُ) باشد همزۀ امر «اُ» خوانده می‌شود (مثل اُطْبُخْنَ، اُشْکُروا)؛ و در غیر این صورت «اِ» خوانده می‌شود (مثل اِسْمَعوا، اِجْلِبا).</p>
+        </div>
+        <div class="table-wrap">
+          <table class="sticker-table">
+            <thead>
+              <tr>
+                <th>شخص</th>
+                <th>فعل مضارع</th>
+                <th>فعل امر</th>
+                <th>نمونه‌های کتاب درسی</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${GRAMMAR_ROWS.map(function (r) {
+                return `
+                  <tr>
+                    <td><strong>${r.person}</strong></td>
+                    <td>${r.mudari}</td>
+                    <td style="color: var(--primary); font-weight: 800;">${r.amr}</td>
+                    <td>${r.example}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderWisdomGuide() {
+      const el = document.getElementById('gpanel-wisdom');
+      if (!el) return;
+      el.innerHTML = WISDOM_LIST.map(function (w) {
+        return `
+          <div class="wisdom-box">
+            <span class="badge" style="align-self: flex-start;">${w.title}</span>
+            <p class="wisdom-arabic">${w.ar}</p>
+            <p class="wisdom-persian">${w.fa}</p>
+            <p style="margin:0; font-size: var(--label-size); color: var(--on-surface-variant);">${w.note}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. ANALYTICAL REPORT CARD + PRINT + EXPORT
+    // =========================================================================
+    function renderReportCard() {
+      const total = appState.history.length;
+      const correct = appState.history.filter(function (h) { return h.isCorrect; }).length;
+      const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const totalSec = appState.history.reduce(function (sum, h) { return sum + (h.timeSec || 0); }, 0);
+
+      let gradeText = `در انتظار شروع`;
+      if (total > 0) {
+        if (acc >= 85) gradeText = `خیلی خوب (عالی)`;
+        else if (acc >= 65) gradeText = `خوب (قابل قبول)`;
+        else gradeText = `نیازمند مرور بیشتر`;
+      }
+
+      const elName = document.getElementById('report-student-name');
+      const elClass = document.getElementById('report-student-class');
+      const elScore = document.getElementById('rep-score');
+      const elAcc = document.getElementById('rep-accuracy');
+      const elTime = document.getElementById('rep-time');
+      const elGrade = document.getElementById('rep-grade');
+
+      if (elName) elName.textContent = appState.studentName || `—`;
+      if (elClass) elClass.textContent = appState.studentClass || `پایه نهم`;
+      if (elScore) elScore.textContent = faNum(appState.score);
+      if (elAcc) elAcc.textContent = `${faNum(acc)}٪`;
+      if (elTime) elTime.textContent = `${faNum(totalSec)} ثانیه`;
+      if (elGrade) elGrade.textContent = gradeText;
+
+      // Domain Mastery Bars
+      const domainWrap = document.getElementById('report-domain-bars');
+      if (domainWrap) {
+        const domains = [`واژگان المعجم`, `درک متن داستان`, `قواعد فعل امر`, `آیات و احادیث`, `تحلیل جامع و تشریحی`];
+        domainWrap.innerHTML = domains.map(function (dom, idx) {
+          const items = appState.history.filter(function (h) { return h.domain === dom; });
+          const c = items.filter(function (h) { return h.isCorrect; }).length;
+          const pct = items.length > 0 ? Math.round((c / items.length) * 100) : 0;
+          const barClass = idx % 3 === 0 ? 'pink' : (idx % 3 === 1 ? '' : 'grape');
+          return `
+            <div class="domain-row">
+              <strong>${dom}</strong>
+              <div class="progress-track">
+                <div class="progress-fill ${barClass}" style="width: ${pct}%;"></div>
+              </div>
+              <span style="font-variant-numeric: tabular-nums; font-weight: 700;">
+                ${items.length > 0 ? `${faNum(pct)}٪ (${faNum(c)} از ${faNum(items.length)})` : `پاسخ داده نشده`}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // History Table
+      const histWrap = document.getElementById('report-history-wrap');
+      if (histWrap) {
+        if (total === 0) {
+          histWrap.innerHTML = `<p style="color: var(--on-surface-variant);">هنوز سؤالی پاسخ داده نشده است. پس از پاسخ به چالش‌های هر مرحله، تحلیل دقیق پرسش‌به‌پرسش در این بخش نمایان می‌شود.</p>`;
+        } else {
+          histWrap.innerHTML = `
+            <div class="table-wrap">
+              <table class="sticker-table">
+                <thead>
+                  <tr>
+                    <th>ردیف</th>
+                    <th>حوزه درس</th>
+                    <th>پرسش</th>
+                    <th>وضعیت</th>
+                    <th>امتیاز</th>
+                    <th>پاسخ تشریحی</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${appState.history.slice().reverse().map(function (h, i) {
+                    return `
+                      <tr>
+                        <td>${faNum(total - i)}</td>
+                        <td><span class="chip">${h.domain}</span></td>
+                        <td>${h.prompt}</td>
+                        <td><span class="chip ${h.isCorrect ? 'done' : ''}">${h.isCorrect ? 'درست ✓' : 'نیاز به مرور'}</span></td>
+                        <td><strong>+${faNum(h.points)}</strong></td>
+                        <td>${h.explanation}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function printReportCard() {
+      window.print();
+    }
+
+    function downloadReportTxt() {
+      const total = appState.history.length;
+      const correct = appState.history.filter(function (h) { return h.isCorrect; }).length;
+      const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      const lines = [
+        `بسم الله الرحمن الرحیم`,
+        `کارنامه تحلیلی درس چهارم عربی پایه نهم: سَفینَةُ الطُّلّابِ`,
+        `تهیه‌کننده: لیلا بیگی خردمند`,
+        `--------------------------------------------------`,
+        `نام و نام خانوادگی دانش‌آموز: ${appState.studentName}`,
+        `کلاس: ${appState.studentClass || 'پایه نهم'}`,
+        `امتیاز کل: ${appState.score}`,
+        `دقت پاسخ‌گویی: ${acc}% (${correct} درست از ${total} سؤال)`,
+        `مراحل تکمیل‌شده: ${appState.completedStages.length} از 5`,
+        `مدال‌های افتخار: ${appState.earnedBadges.length} از 6`,
+        `--------------------------------------------------`,
+        `فهرست پاسخ‌ها و نکات تشریحی:`
+      ];
+
+      appState.history.forEach(function (h, idx) {
+        lines.push(`${idx + 1}. [${h.domain}] ${h.prompt}`);
+        lines.push(`   پاسخ دانش‌آموز: ${h.userAnswer} | وضعیت: ${h.isCorrect ? 'درست' : 'نیاز به مرور'} | امتیاز: +${h.points}`);
+        lines.push(`   توضیح تشریحی: ${h.explanation}`);
+      });
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `کارنامه-سفینة-الطلاب-${appState.studentName.replace(/\s+/g, '-')}.txt`
+        });
+      }
+    }
+
+    function downloadReportCsv() {
+      const header = `ردیف,حوزه,نوع سوال,وضعیت,امتیاز,زمان(ثانیه),پاسخ تشریحی`;
+      const rows = appState.history.map(function (h, idx) {
+        const cleanExp = String(h.explanation).replace(/"/g, '""');
+        return `${idx + 1},"${h.domain}","${typeLabelFa(h.type)}","${h.isCorrect ? 'درست' : 'نیاز به مرور'}",${h.points},${h.timeSec},"${cleanExp}"`;
+      });
+      const csv = '\uFEFF' + [header].concat(rows).join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: `کارنامه-عربی-نهم-درس۴.csv`
+        });
+      }
+    }
+
+    function resetStudentProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'برای تأیید پاکسازی دوباره کلیک کنید';
+        setTimeout(function () {
+          if (btn) {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'پاک کردن تاریخچه و شروع دوباره';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'پاک کردن تاریخچه و شروع دوباره';
+
+      appState.score = 0;
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      appState.completedStages = [];
+      appState.earnedBadges = [];
+      appState.history = [];
+      activeSession = null;
+      saveAppState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 9. BADGES & LEADERBOARD
+    // =========================================================================
+    function renderBadgesAndLeaderboard() {
+      const bGrid = document.getElementById('badges-grid');
+      if (bGrid) {
+        bGrid.innerHTML = BADGES_DEF.map(function (b) {
+          const unlocked = appState.earnedBadges.indexOf(b.id) >= 0;
+          return `
+            <div class="badge-sticker ${unlocked ? 'unlocked' : 'locked'}">
+              <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+                <circle cx="32" cy="32" r="28" fill="${b.color}" opacity="0.18" />
+                <circle cx="32" cy="32" r="20" fill="${b.color}" />
+                <path d="M32 19 L35.8 26.8 L44.4 28 L38.2 34 L39.6 42.6 L32 38.5 L24.4 42.6 L25.8 34 L19.6 28 L28.2 26.8 Z" fill="var(--on-primary)" />
+              </svg>
+              <strong style="color: var(--on-surface);">${b.title}</strong>
+              <span style="font-size: var(--label-size); color: var(--on-surface-variant);">${b.desc}</span>
+              <span class="chip ${unlocked ? 'done' : ''}">${unlocked ? 'دریافت شده ✓' : 'قفل — ادامه دهید'}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const tbody = document.getElementById('leaderboard-tbody');
+      if (tbody) {
+        const combined = BENCHMARK_STUDENTS.concat(appState.savedPlayers || []);
+        // Deduplicate by name, keeping real player over sample if same name
+        const byName = {};
+        combined.forEach(function (p) {
+          if (!byName[p.name] || !p.isSample) byName[p.name] = p;
+        });
+        const sorted = Object.values(byName).sort(function (a, b) {
+          return b.score - a.score;
+        });
+
+        tbody.innerHTML = sorted.map(function (row, idx) {
+          const isMe = row.name === appState.studentName;
+          return `
+            <tr class="${isMe ? 'current-student' : ''}">
+              <td><strong>${faNum(idx + 1)}</strong></td>
+              <td>${row.name} ${isMe ? '(شما)' : ''}</td>
+              <td><span class="chip ${row.isSample ? '' : 'pink'}">${row.cls}</span></td>
+              <td><strong>${faNum(row.score)}</strong></td>
+              <td>${faNum(row.accuracy)}٪</td>
+              <td>${faNum(row.badgesCount)} از ۶</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // Boot
+    document.addEventListener('DOMContentLoaded', function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
